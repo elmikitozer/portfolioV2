@@ -1,0 +1,44 @@
+# Takes fresh screenshots of the client sites and commits them to public/captures.
+# Runs by hand (Actions → Captures des sites → Run workflow) or when the capture script changes.
+name: Captures des sites
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [v4]
+    paths:
+      - scripts/capture.mjs
+      - .github/workflows/captures.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: captures-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Installer Playwright et sharp
+        run: |
+          npm install --no-save playwright@1.49.1 sharp@0.33.5
+          npx playwright install --with-deps chromium
+      - name: Capturer les sites
+        run: node scripts/capture.mjs
+      - name: Enregistrer les captures
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/captures
+          git diff --cached --quiet && { echo "Aucune capture modifiée"; exit 0; }
+          git commit -m "Captures des sites mises à jour"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
