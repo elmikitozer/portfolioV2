@@ -105,6 +105,13 @@ export default function InProgressCard({ project }: Props) {
                 filter: project.logoInvert ? 'brightness(0) invert(1)' : undefined,
               }}
             />
+          ) : project.logoText ? (
+            <span
+              className="text-white/90"
+              style={{ fontFamily: project.logoText.fontFamily, fontSize: 26, lineHeight: '36px', letterSpacing: '-0.01em' }}
+            >
+              {project.logoText.text}
+            </span>
           ) : (
             <span aria-hidden="true" />
           )}

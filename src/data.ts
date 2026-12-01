@@ -8,6 +8,7 @@ export type ProProject = {
   tags: string[]
   color: string
   logoSrc?: string
+  logoText?: { text: string; fontFamily: string } // wordmark shown when there is no logo file yet
   logoInvert?: boolean // force logo to white (for dark-on-transparent logos)
   inProgress?: boolean
 }
@@ -85,6 +86,8 @@ export const professionalProjects: ProProject[] = [
     url: 'https://daquin-avocat.fr',
     tags: ['Next.js', 'React', 'TypeScript'],
     color: '#e6dfd5',
+    // No logo yet: wordmark set in the site's own typeface. Replace with logoSrc once a logo exists.
+    logoText: { text: 'Hugo Daquin', fontFamily: "'Newsreader', Georgia, serif" },
   },
   {
     id: 'cherubins',
