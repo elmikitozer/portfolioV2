@@ -1,6 +1,6 @@
 import './style.css'
 import { logo } from './logos'
-import { LIVE, WIP, LINKS, type LiveSite, type WipProject } from './data'
+import { LIVE, WIP, LINKS, HERO_ROTATION, HERO_INTERVAL, type LiveSite, type WipProject } from './data'
 
 document.documentElement.classList.add('js')
 const RM = matchMedia('(prefers-reduced-motion:reduce)').matches
@@ -54,13 +54,22 @@ function sketch(site: LiveSite): string {
     `<div class="m-b">${body}</div><span class="nt n2">${p.note}</span></div>`
 }
 
-function croquis(site: LiveSite, caption: boolean, cls = '', eager = false): string {
-  return `<div class="cq ${cls}"><div class="cq-w"><div class="cq-bar"><i></i><i></i><i></i><span>${site.domain}</span></div>` +
-    `<div class="cq-v">${sketch(site)}${capture(site, eager)}` +
-    `<div class="cq-d" role="slider" tabindex="0" aria-label="Du croquis au site en ligne, ${site.name}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="48">` +
+const bar = (domain: string) => `<div class="cq-bar"><i></i><i></i><i></i><span>${domain}</span></div>`
+
+// Hero only: the sketch and the finished page of each chosen site, stacked, one visible at a time.
+function croquis(list: LiveSite[]): string {
+  const slides = list.map((s, i) =>
+    `<div class="cq-s${i ? '' : ' on'}" data-domain="${s.domain}" data-name="${s.name}">${sketch(s)}${capture(s, !i)}</div>`).join('')
+  return `<div class="cq rv"><div class="cq-w">${bar(list[0].domain)}` +
+    `<div class="cq-v">${slides}` +
+    `<div class="cq-d" role="slider" tabindex="0" aria-label="Du croquis au site en ligne, ${list[0].name}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="48">` +
     `<b><svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5"/></svg></b></div></div></div>` +
-    (caption ? '<p class="cq-c"><span>Le croquis</span><span>Le site en ligne</span></p>' : '') + '</div>'
+    '<p class="cq-c"><span>Le croquis</span><span>Le site en ligne</span></p></div>'
 }
+
+// Site cards: the finished page only, in the same browser window.
+const pageShot = (site: LiveSite) =>
+  `<div class="cq st"><div class="cq-w">${bar(site.domain)}<div class="cq-v">${capture(site, false)}</div></div></div>`
 
 // A blade of glass follows the pointer and wipes from the sketch to the finished site.
 function bindCroquis(cq: HTMLElement, intro: boolean) {
@@ -97,8 +106,8 @@ function header(): string {
 }
 
 function hero(): string {
-  const terre = LIVE.find((s) => s.page.layout === 'terre-libre')!
-  return `<section class="wrap hero"><div class="top"><h1>${lines(['Mikaya', 'Yevou'])}</h1>${croquis(terre, true, 'rv', true)}</div>` +
+  const picks = HERO_ROTATION.map((n) => LIVE.find((s) => s.name === n)).filter((s): s is LiveSite => !!s)
+  return `<section class="wrap hero"><div class="top"><h1>${lines(['Mikaya', 'Yevou'])}</h1>${croquis(picks.length ? picks : LIVE.slice(0, 1))}</div>` +
     `<div class="lede"><p class="big rv" style="--d:3">Je conçois et développe des sites sur-mesure pour des marques, des créatifs et des indépendants.</p>` +
     `<div class="rv" style="--d:4"><p class="small">Développeur full stack à Paris. Je prends un site de A à Z, du design au code jusqu'à la mise en ligne, et je me sers de l'IA quand elle sert vraiment.</p>` +
     `<a class="btn" href="#contact">Me contacter</a></div></div></section>`
@@ -107,7 +116,7 @@ function hero(): string {
 function sites(): string {
   const cards = LIVE.map((s) =>
     `<article class="stk" style="--t:${s.bg};--f:${s.fg}"><div><h3>${logo(s.name)}</h3><p>${s.description}</p>` +
-    `<a class="go" href="${s.url}" target="_blank" rel="noopener">Voir le site</a></div>${croquis(s, false)}</article>`).join('')
+    `<a class="go" href="${s.url}" target="_blank" rel="noopener">Voir le site</a></div>${pageShot(s)}</article>`).join('')
   return `<section id="sites"><div class="pin"><div class="stage"><div class="wrap"><h2 class="t">Sites en ligne</h2><div class="cards">${cards}</div></div></div></div></section>`
 }
 
@@ -145,7 +154,31 @@ app.innerHTML = `${header()}<main id="top">${hero()}${sites()}${enCours()}${aPro
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { rootMargin: '0px 0px -8% 0px' })
 app.querySelectorAll('.rv').forEach((el) => io.observe(el))
 
-app.querySelectorAll<HTMLElement>('.cq').forEach((cq) => bindCroquis(cq, cq.closest('.hero') !== null))
+const heroCq = app.querySelector<HTMLElement>('.hero .cq')!
+bindCroquis(heroCq, true)
+
+// hero: the chosen sites take turns in the window, each fading into the next
+function rotateHero(cq: HTMLElement) {
+  const slides = [...cq.querySelectorAll<HTMLElement>('.cq-s')]
+  if (slides.length < 2 || RM) return
+  const domain = cq.querySelector<HTMLElement>('.cq-bar span')!
+  const blade = cq.querySelector<HTMLElement>('.cq-d')!
+  let i = 0, busy = false
+  cq.addEventListener('pointerenter', () => { busy = true })
+  cq.addEventListener('pointerleave', () => { busy = false })
+  cq.addEventListener('focusin', () => { busy = true })
+  cq.addEventListener('focusout', () => { busy = false })
+  setInterval(() => {
+    // not while someone is playing with the blade, nor in a hidden tab
+    if (busy || document.hidden) return
+    slides[i].classList.remove('on')
+    i = (i + 1) % slides.length
+    slides[i].classList.add('on')
+    domain.textContent = slides[i].dataset.domain!
+    blade.setAttribute('aria-label', `Du croquis au site en ligne, ${slides[i].dataset.name}`)
+  }, HERO_INTERVAL)
+}
+rotateHero(heroCq)
 
 // sites: the section pins and the cards come in from the left, then the right, and so on
 function pinSites() {

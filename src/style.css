@@ -245,3 +245,10 @@ img.win{object-fit:cover;object-position:top}
 .lgw.je i{display:grid;place-items:center;width:1.7em;height:1.7em;background:#C8F542;color:#07261B;font:800 .6em var(--font);letter-spacing:0}
 .ap .vn .lgw i{display:none}
 @media (max-width:780px){.ap .vn .lgw i{display:grid}}
+
+/* hero window: the chosen sites fade into one another */
+.cq-s{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.1s ease,visibility 0s 1.1s}
+.cq-s.on{opacity:1;visibility:visible;transition:opacity 1.1s ease,visibility 0s}
+/* site cards: the finished page alone, nothing to drag */
+.cq.st{--x:0}
+.cq.st .cq-v{cursor:auto;touch-action:auto}

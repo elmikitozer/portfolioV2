@@ -159,6 +159,14 @@ export const LIVE: LiveSite[] = [
   },
 ]
 
+/**
+ * Sites shown in the hero window, in this order, one after the other.
+ * Add, remove or reorder names here (they must match a `name` in LIVE). The rest stay in "Sites en ligne".
+ */
+export const HERO_ROTATION = ['Atelier Terre Libre', 'Maître Hugo Daquin', 'Baylinc', 'Gil Anselmi']
+/** Time each site stays on screen, in milliseconds. */
+export const HERO_INTERVAL = 7000
+
 export const WIP: WipProject[] = [
   { name: 'Chérubins Productions', status: 'Bientôt en ligne', description: 'Production de cinéma indépendante.', bg: '#0A0A0A', fg: '#E3120B', font: 'font-weight:700', shot: 'cherubins' },
   { name: 'Natacha Goudchaux', status: 'Bientôt en ligne', description: 'Architecte d\'intérieur à Paris.', bg: '#F5F1E8', fg: '#1A1814', font: SERIF, shot: 'natacha-goudchaux' },
