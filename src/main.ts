@@ -40,9 +40,14 @@ function sketch(site: LiveSite): string {
   const cta = p.cta ? `<p class="m-c"><s>${p.cta.toLowerCase()}</s></p>` : ''
   const sub = p.sub ? '<p class="m-s"><u></u><u></u></p>' : ''
   const photo = `<div class="m-i"><span>${p.photo ?? 'photo'}</span></div>`
+  // a mosaic of photo boxes; the label goes in the tallest box of the second column
+  const grid = () => (p.grid ?? []).map((col, c) => {
+    const tall = c === 1 ? col.indexOf(Math.max(...col)) : -1
+    return `<div class="m-col">${col.map((h, i) => `<div class="m-i" style="flex:${h}">${i === tall ? `<span>${p.photo ?? 'photo'}</span>` : ''}</div>`).join('')}</div>`
+  }).join('')
   const body =
     p.layout === 'split' ? `<div class="m-l">${title}${sub}${cta}</div>${photo}`
-    : p.layout === 'full' ? `${photo}${title}`
+    : p.layout === 'grid' ? grid()
     : `${title}${sub}${cta}`
   return `<div class="pg mp m-${p.layout} sk"><div class="m-h"><em class="m-lg">logo</em><span class="m-nv">${nav}</span></div>` +
     `<div class="m-b">${body}</div><span class="nt n2">${p.note}</span></div>`

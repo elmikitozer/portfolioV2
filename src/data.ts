@@ -1,6 +1,6 @@
 // Everything the page says about the projects lives here.
 
-export type Layout = 'split' | 'full' | 'center' | 'terre-libre'
+export type Layout = 'split' | 'grid' | 'center' | 'terre-libre'
 
 export interface LiveSite {
   name: string
@@ -12,15 +12,18 @@ export interface LiveSite {
   fg: string
   /** file name of the real screenshot in public/captures (see scripts/capture.mjs) */
   shot: string
-  /** the small page drawn in pencil on the sketch side of the card window */
+  /** the page drawn in pencil on the sketch side of the card window; it follows the real home page */
   page: {
     layout: Layout
     wordmark: string
-    font: string
+    /** menu entries, drawn as strokes */
     nav: string[]
     sub?: string
     cta?: string
+    /** label written in the photo box */
     photo?: string
+    /** for the grid layout: one list per column, each number is the relative height of a photo */
+    grid?: number[][]
     /** handwritten remark on the sketch side */
     note: string
   }
@@ -50,12 +53,12 @@ export const LIVE: LiveSite[] = [
     fg: '#1C1C1C',
     shot: 'pv-studio',
     page: {
-      layout: 'full',
+      layout: 'grid',
       wordmark: 'PV STUDIO',
-      font: 'font-weight:600;letter-spacing:.16em',
-      nav: ['Défilés', 'Studio', 'Contact'],
-      photo: 'photo de défilé<br>plein cadre',
-      note: 'les images d\'abord,<br>le texte après ↑',
+      nav: ['Work', 'About'],
+      grid: [[5, 4, 5, 3], [8, 3, 5], [3, 9, 4], [7, 7]],
+      photo: 'photos<br>de défilés',
+      note: 'une mosaïque de défilés,<br>presque pas de texte ↑',
     },
   },
   {
@@ -67,12 +70,12 @@ export const LIVE: LiveSite[] = [
     fg: '#F3EFE8',
     shot: 'gil-anselmi',
     page: {
-      layout: 'full',
+      layout: 'grid',
       wordmark: 'Gil Anselmi',
-      font: SERIF + ';font-style:italic',
-      nav: ['Photo', 'Film', 'Contact'],
-      photo: 'une seule image,<br>très grande',
-      note: 'rien autour<br>de la photo ↑',
+      nav: ['Information', 'Instagram'],
+      grid: [[4, 5, 6], [8, 4, 3], [4, 4, 6], [4, 8, 3]],
+      photo: 'ses images',
+      note: 'ses images d\'abord,<br>le logo en rose ↑',
     },
   },
   {
@@ -86,7 +89,6 @@ export const LIVE: LiveSite[] = [
     page: {
       layout: 'center',
       wordmark: 'BAYLINC',
-      font: SERIF + ';letter-spacing:.14em',
       nav: ['La maison', 'Les sirops', 'Contact'],
       sub: 'Sirops et spiritueux artisanaux',
       cta: 'Découvrir',
@@ -101,7 +103,7 @@ export const LIVE: LiveSite[] = [
     bg: '#F1E3A6',
     fg: '#3B3418',
     shot: 'atelier-terre-libre',
-    page: { layout: 'terre-libre', wordmark: '', font: '', nav: [], note: '' },
+    page: { layout: 'terre-libre', wordmark: '', nav: [], note: '' },
   },
   {
     name: 'Maître Hugo Daquin',
@@ -112,12 +114,12 @@ export const LIVE: LiveSite[] = [
     fg: '#151515',
     shot: 'hugo-daquin',
     page: {
-      layout: 'center',
+      layout: 'split',
       wordmark: 'Hugo Daquin',
-      font: 'font-family:Newsreader,Georgia,serif',
-      nav: ['Le cabinet', 'Domaines', 'Contact'],
+      nav: ['Accueil', 'La procédure', 'Honoraires', 'Contact'],
       sub: 'Avocat pénaliste',
-      cta: 'Urgence pénale',
+      cta: 'Me contacter',
+      photo: 'son portrait',
       note: 'le numéro d\'urgence<br>toujours visible ↑',
     },
   },
@@ -130,13 +132,12 @@ export const LIVE: LiveSite[] = [
     fg: '#DDEBE2',
     shot: 'ld-productions',
     page: {
-      layout: 'split',
+      layout: 'grid',
       wordmark: 'LD Productions',
-      font: 'font-weight:500',
-      nav: ['Événements', 'L\'agence', 'Contact'],
-      cta: 'Nos événements',
+      nav: ['About'],
+      grid: [[5, 5, 5], [5, 5, 5], [5, 5, 5]],
       photo: 'photo<br>d\'événement',
-      note: 'Paris et Bruxelles<br>sur la même page ↑',
+      note: 'les événements en images,<br>sans long discours ↑',
     },
   },
   {
@@ -148,13 +149,13 @@ export const LIVE: LiveSite[] = [
     fg: '#F5C52E',
     shot: 'dix-huit-zero-cinq',
     page: {
-      layout: 'center',
+      layout: 'split',
       wordmark: 'Dix-huit zéro cinq',
-      font: 'font-weight:700',
-      nav: ['Les cocktails', 'La marque', 'Contact'],
+      nav: [],
       sub: 'Cocktails à partager',
-      cta: 'La carte',
-      note: 'du jaune sur du noir,<br>et rien d\'autre ↑',
+      cta: 'Entrer',
+      photo: 'la bouteille',
+      note: 'du jaune partout,<br>la bouteille en vedette ↑',
     },
   },
 ]
