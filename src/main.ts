@@ -101,7 +101,7 @@ const blurWin = (p: WipProject) =>
 function header(): string {
   return `<header class="wrap hdr"><a class="me" href="#top"><i aria-hidden="true">MY</i>Mikaya Yevou</a>` +
     `<nav><a href="#sites">Sites</a><a href="#encours">En cours</a><a href="#apropos">À propos</a><a href="#contact">Contact</a></nav>` +
-    `<div class="rt"><div class="avail"><i></i><span>Paris, disponible en janvier 2027</span></div>` +
+    `<div class="rt"><div class="avail"><span>Paris, disponible en janvier 2027</span></div>` +
     `<a class="gh" href="${LINKS.github}" target="_blank" rel="noopener" aria-label="GitHub">${GH_ICON(20)}</a></div></header>`
 }
 

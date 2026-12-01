@@ -23,7 +23,6 @@ main{overflow-x:clip}
 .hdr nav a:hover{color:var(--ink)}
 .hdr .rt{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .avail{display:flex;align-items:center;gap:9px}
-.avail i{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pulse 2.4s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 var(--acc)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .gh{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.5);transition:background .3s,color .3s}
 .gh:hover{background:var(--ink);color:var(--bg)}
