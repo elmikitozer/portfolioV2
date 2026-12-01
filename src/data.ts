@@ -1,19 +1,20 @@
 // Language-agnostic data — text content lives in src/i18n.ts
 
 export type ProProject = {
-  id: number
+  id: string           // slug, also the key of the description in i18n.ts
   name: string
   domain: string
   url: string | null   // null = in progress
   tags: string[]
   color: string
   logoSrc?: string
+  logoText?: { text: string; fontFamily: string } // wordmark shown when there is no logo file yet
   logoInvert?: boolean // force logo to white (for dark-on-transparent logos)
   inProgress?: boolean
 }
 
 export type PersonalProject = {
-  id: number
+  id: string           // slug, also the key of the description in i18n.ts
   name: string
   githubUrl: string
   tags: string[]
@@ -23,9 +24,9 @@ export type PersonalProject = {
 
 export const professionalProjects: ProProject[] = [
   {
-    id: 1,
+    id: 'pv-studio',
     name: 'PV Studio',
-    domain: 'perrinevaelroquerestudio.com/',
+    domain: 'perrinevaelroquerestudio.com',
     url: 'https://www.perrinevaelroquerestudio.com/',
     tags: ['Next.js', 'Sanity', 'TypeScript', 'Tailwind'],
     color: '#a3a3a3',
@@ -33,55 +34,63 @@ export const professionalProjects: ProProject[] = [
     logoInvert: true,
   },
   {
-    id: 2,
+    id: 'gil-anselmi',
     name: 'Gil Anselmi — Photographe',
     domain: 'gilanselmi.com',
     url: 'https://gilanselmi.com',
-    tags: ['React', 'TypeScript', 'Tailwind'],
+    tags: ['Next.js', 'React', 'TypeScript', 'Tailwind'],
     color: '#ec4899',
     logoSrc: '/GilAnselmiClear2.png',
   },
   {
-    id: 3,
+    id: 'atelier-terre-libre',
     name: 'Atelier Terre Libre',
-    domain: 'atelier-terre-libre.vercel.app',
-    url: 'https://atelier-terre-libre.vercel.app',
+    domain: 'atelier-terre-libre.fr',
+    url: 'https://www.atelier-terre-libre.fr',
     tags: ['Next.js', 'Sanity', 'TypeScript', 'Tailwind'],
     color: '#f1dd6a',
     logoSrc: '/atelierterrelibre.svg',
   },
   {
-    id: 4,
+    id: 'ld-productions',
     name: 'LD Productions',
     domain: 'ld.productions',
-    url: 'https://ld.productions',
+    url: 'https://www.ld.productions',
     tags: ['Next.js', 'Sanity', 'TypeScript', 'Tailwind'],
     color: '#a7c4b0',
     logoSrc: '/ld-productions.svg',
     logoInvert: true,
-    // inProgress: true,
   },
   {
-    id: 5,
+    id: 'baylinc',
     name: 'Baylinc',
-    domain: 'baylinc.vercel.app',
+    domain: 'baylinc.fr',
     url: 'https://baylinc.fr',
     tags: ['Next.js', 'Sanity', 'GSAP', 'Tailwind'],
     color: '#eab308',
     logoSrc: '/baylinc.png',
-    // inProgress: true,
   },
   {
-    id: 6,
+    id: 'dix-huit-zero-cinq',
     name: 'Dix-huit zéro cinq',
     domain: 'dixhuitzerocinq.com',
-    url: 'https://dixhuitzerocinq.com',
+    url: 'https://www.dixhuitzerocinq.com',
     tags: ['React', 'TypeScript', 'Tailwind'],
     color: '#f97316',
     logoSrc: '/dixhuitzerocinq.png',
   },
   {
-    id: 7,
+    id: 'hugo-daquin',
+    name: 'Maître Hugo Daquin — Avocat',
+    domain: 'daquin-avocat.fr',
+    url: 'https://daquin-avocat.fr',
+    tags: ['Next.js', 'React', 'TypeScript'],
+    color: '#e6dfd5',
+    // No logo yet: wordmark set in the site's own typeface. Replace with logoSrc once a logo exists.
+    logoText: { text: 'Hugo Daquin', fontFamily: "'Newsreader', Georgia, serif" },
+  },
+  {
+    id: 'cherubins',
     name: 'Chérubins',
     domain: 'cherubins.vercel.app',
     url: 'https://cherubins.vercel.app',
@@ -91,20 +100,33 @@ export const professionalProjects: ProProject[] = [
     inProgress: true,
   },
   {
-    id: 8,
+    id: 'natacha-goudchaux',
     name: 'Natacha Goudchaux — Architecte d\'intérieur',
     domain: 'natachagoudchaux.vercel.app',
     url: 'https://natachagoudchaux.vercel.app',
     tags: ['Next.js', 'Sanity', 'TypeScript', 'Tailwind'],
     color: '#c9a875',
     logoSrc: '/natacha-goudchaux.svg',
-    inProgress: true, // ← passe à false (ou supprime) pour réafficher la carte normale
-  }
+    inProgress: true, // ← passe à false (ou supprime) quand le site est livré
+  },
+]
+
+// Projects mentioned without a public link or visual (prototypes, school work)
+export type OtherProject = {
+  id: string           // slug, also the key of the label/description in i18n.ts
+  name: string
+  tags: string[]
+}
+
+export const otherProjects: OtherProject[] = [
+  { id: 'atelier-napoli', name: 'Atelier Napoli', tags: ['React', 'Prototype', 'UX'] },
+  { id: 'sully', name: 'Sully', tags: ['React', 'Vite', 'Product'] },
+  { id: 'jeu-entraineur', name: 'Jeu de l\'Entraîneur', tags: ['APIs', 'TypeScript', 'Vercel'] },
 ]
 
 export const personalProjects: PersonalProject[] = [
   {
-    id: 1,
+    id: 'ft_transcendence',
     name: 'ft_transcendence',
     githubUrl: 'https://github.com/elmikitozer/ft_transcendance',
     tags: ['TypeScript', 'NestJS', 'React', 'PostgreSQL', 'WebSocket', 'OAuth2'],
@@ -112,7 +134,7 @@ export const personalProjects: PersonalProject[] = [
     color: '#6366f1',
   },
   {
-    id: 2,
+    id: 'ft_irc',
     name: 'ft_irc',
     githubUrl: 'https://github.com/elmikitozer/ft_irc',
     tags: ['C++', 'Sockets', 'IRC Protocol', 'Multi-clients'],
@@ -120,7 +142,7 @@ export const personalProjects: PersonalProject[] = [
     color: '#8b5cf6',
   },
   {
-    id: 3,
+    id: 'inception',
     name: 'inception',
     githubUrl: 'https://github.com/elmikitozer/inception',
     tags: ['Docker Compose', 'nginx', 'MariaDB', 'SSL/TLS'],
@@ -128,7 +150,7 @@ export const personalProjects: PersonalProject[] = [
     color: '#0ea5e9',
   },
   {
-    id: 4,
+    id: 'minishell',
     name: 'minishell',
     githubUrl: 'https://github.com/elmikitozer/minishell',
     tags: ['C', 'UNIX', 'Parsing', 'Processes', 'Signals'],

@@ -4,14 +4,14 @@
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=nextdotjs&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)
 ![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat&logo=tailwind-css&logoColor=white)
 
 ---
 
 ## 🔗 Live
 
-**[elmikitozer.dev](https://mikayay.com)** ← *(remplace par ton vrai lien)*
+**[portfolio.mikayay.com](https://portfolio.mikayay.com)**
 
 ---
 
@@ -19,7 +19,7 @@
 
 - ⚡ Fast and responsive — optimised for all screen sizes
 - 🎨 Clean, minimal design with smooth animations
-- 🌙 Dark mode support
+- 🌍 FR / EN
 - 📁 Project showcase with live demos and GitHub links
 - 📬 Contact section
 
@@ -29,10 +29,10 @@
 
 | Layer | Technology |
 |-------|-----------|
-| Framework | Next.js 14 (App Router) |
+| Framework | React 19 + Vite |
 | Language | TypeScript |
 | Styling | Tailwind CSS |
-| Animations | Framer Motion |
+| Animations | GSAP, Three.js, vanilla-tilt |
 | Deployment | Vercel |
 
 ---
@@ -46,19 +46,18 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000)
+Open [http://localhost:5173](http://localhost:5173)
 
 ---
 
 ## 📁 Project structure
 
 ```
-├── app/
-│   ├── page.tsx          # Home
-│   ├── layout.tsx        # Root layout
-│   └── components/       # UI components
-├── public/               # Static assets
-└── tailwind.config.ts
+├── src/
+│   ├── data.ts           # Projets, expériences, formation, stack
+│   ├── i18n.ts           # Textes FR / EN (descriptions indexées par id de projet)
+│   └── components/       # Sections UI
+└── public/               # Logos et images
 ```
 
 ---
