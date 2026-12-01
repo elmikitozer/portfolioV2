@@ -81,11 +81,10 @@ export const professionalProjects: ProProject[] = [
   {
     id: 'hugo-daquin',
     name: 'Maître Hugo Daquin — Avocat',
-    domain: 'hugo-daquin.vercel.app',
-    url: 'https://hugo-daquin.vercel.app',
+    domain: 'daquin-avocat.fr',
+    url: 'https://daquin-avocat.fr',
     tags: ['Next.js', 'React', 'TypeScript'],
     color: '#e6dfd5',
-    inProgress: true,
   },
   {
     id: 'cherubins',
@@ -107,6 +106,19 @@ export const professionalProjects: ProProject[] = [
     logoSrc: '/natacha-goudchaux.svg',
     inProgress: true, // ← passe à false (ou supprime) quand le site est livré
   },
+]
+
+// Projects mentioned without a public link or visual (prototypes, school work)
+export type OtherProject = {
+  id: string           // slug, also the key of the label/description in i18n.ts
+  name: string
+  tags: string[]
+}
+
+export const otherProjects: OtherProject[] = [
+  { id: 'atelier-napoli', name: 'Atelier Napoli', tags: ['React', 'Prototype', 'UX'] },
+  { id: 'sully', name: 'Sully', tags: ['React', 'Vite', 'Product'] },
+  { id: 'jeu-entraineur', name: 'Jeu de l\'Entraîneur', tags: ['APIs', 'TypeScript', 'Vercel'] },
 ]
 
 export const personalProjects: PersonalProject[] = [

@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import ProjectCard from './ProjectCard'
 import ProProjectCard from './ProProjectCard'
 import InProgressCard from './InProgressCard'
-import { professionalProjects, personalProjects } from '../data'
+import { professionalProjects, personalProjects, otherProjects } from '../data'
 import { useLanguage } from '../context/LanguageContext'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -90,6 +90,35 @@ export default function Projects() {
               </div>
             ))}
           </div>
+        </div>
+
+        {/* ── Mentioned without link (prototypes, school work) ── */}
+        <div className="mt-14 md:mt-18">
+          <p className="proj-sublabel font-mono text-xs text-white/30 tracking-widest uppercase mb-6">
+            {t.projects.otherLabel}
+          </p>
+          <ul className="border-t border-white/5">
+            {otherProjects.map(project => {
+              const text = t.projects.otherItems[project.id]
+              return (
+                <li
+                  key={project.id}
+                  className="project-card-item grid grid-cols-1 md:grid-cols-[220px_1fr_auto] gap-2 md:gap-6 py-5 border-b border-white/5"
+                >
+                  <div>
+                    <h3 className="font-mono text-base font-semibold text-white">{project.name}</h3>
+                    <p className="font-mono text-xs text-white/30 mt-1">{text?.context}</p>
+                  </div>
+                  <p className="text-sm text-white/50 leading-relaxed">{text?.description}</p>
+                  <div className="flex flex-wrap gap-1.5 md:justify-end md:self-start">
+                    {project.tags.map(tag => (
+                      <span key={tag} className="tag">{tag}</span>
+                    ))}
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
         </div>
       </div>
     </section>

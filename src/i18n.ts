@@ -26,6 +26,12 @@ export const translations = {
       sectionTitle2: 'construit',
       proLabel: 'Projets professionnels',
       personalLabel: 'Projets personnels',
+      otherLabel: 'Autres projets',
+      otherItems: {
+        'atelier-napoli': { context: 'Prototype client', description: 'Application de commande pour un restaurant : parcours client, écran cuisine et back-office.' },
+        'sully': { context: 'Projet d\'école · ESCP · en cours', description: 'Copilote pour les voyageurs à l\'aéroport de Paris-Orly : porte, sécurité, temps de marche, guidage pas à pas.' },
+        'jeu-entraineur': { context: 'Projet perso · été 2026', description: 'Jeu de pronostics pour la Coupe du monde 2026, branché sur des APIs de matchs et de résultats.' },
+      } as Record<string, { context: string; description: string }>,
       proItems: {
         'pv-studio': 'Site d\'une directrice artistique et coordinatrice de défilés de mode. Direction visuelle haut de gamme, CMS headless Sanity.',
         'gil-anselmi': 'Portfolio photo et film. Galeries dynamiques, expérience visuelle épurée.',
@@ -118,6 +124,12 @@ export const translations = {
       sectionTitle2: 'built',
       proLabel: 'Professional projects',
       personalLabel: 'Personal projects',
+      otherLabel: 'Other projects',
+      otherItems: {
+        'atelier-napoli': { context: 'Client prototype', description: 'Ordering app for a restaurant: customer flow, kitchen screen and back office.' },
+        'sully': { context: 'School project · ESCP · ongoing', description: 'A travel co-pilot inside Paris-Orly airport: gate, security, walking times, step-by-step guidance.' },
+        'jeu-entraineur': { context: 'Side project · summer 2026', description: 'World Cup 2026 prediction game, wired to match and results APIs.' },
+      } as Record<string, { context: string; description: string }>,
       proItems: {
         'pv-studio': 'Website for a fashion art director and show coordinator. High-end visual direction, headless Sanity CMS.',
         'gil-anselmi': 'Photography and film portfolio. Dynamic galleries, clean visual experience.',
