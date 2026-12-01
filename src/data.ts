@@ -65,9 +65,9 @@ export const LIVE: LiveSite[] = [
     name: 'Gil Anselmi',
     domain: 'gilanselmi.com',
     url: 'https://gilanselmi.com',
-    description: 'Un portfolio où les images prennent tout l\'écran.',
-    bg: '#101010',
-    fg: '#F3EFE8',
+    description: 'Un portfolio en mosaïque, où les images passent avant tout.',
+    bg: '#F7F6F5',
+    fg: '#C2386F',
     shot: 'gil-anselmi',
     page: {
       layout: 'grid',
@@ -145,8 +145,8 @@ export const LIVE: LiveSite[] = [
     domain: 'dixhuitzerocinq.com',
     url: 'https://www.dixhuitzerocinq.com',
     description: 'Une marque de cocktails à partager, un site qui a du caractère.',
-    bg: '#17130D',
-    fg: '#F5C52E',
+    bg: '#FFE500',
+    fg: '#C8102E',
     shot: 'dix-huit-zero-cinq',
     page: {
       layout: 'split',
