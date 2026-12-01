@@ -11,39 +11,46 @@ const GH_ICON = (s: number) =>
 
 const lines = (a: string[]) => a.map((t, i) => `<span class="ln"><span style="--d:${i}">${t}</span></span>`).join('')
 
-/* ── the small client pages, each written once and skinned twice (sk = pencil) ── */
+/* ── the card window: a pencil sketch of the page on one side, the real screenshot on the other ── */
 
-// Atelier Terre Libre gets a hand-made page, it is also the one shown in the hero.
-function terreLibre(sk: boolean): string {
-  return '<div class="pg '+(sk?'sk':'fin')+'">'+
-  '<div class="ph1"><span class="lg"><b></b><em>'+(sk?'logo':'terre<i>LIBRE</i>')+'</em></span><span class="nv">'+(sk?'<u></u><u></u><u></u><u></u>':'<u>pratiquer</u><u>évènements</u><u>l\'atelier</u><u>contact</u>')+'<s>'+(sk?'cours d\'essai':'Cours d\'essai')+'</s></span></div>'+
-  '<div class="mt">'+(sk?'<u></u><u></u>':'<span>De mère en fille — Paris</span><span>Modelage &amp; céramique · depuis 1985</span>')+'</div>'+
-  '<div class="bd"><div class="l"><p class="h">terre<br><i>LIBRE</i></p><p class="ct"><s>'+(sk?'découvrir les cours':'Découvrir les cours')+'</s><u>'+(sk?'':'Notre histoire →')+'</u></p><p class="q">'+(sk?'<span>ici, une phrase<br>des fondatrices</span>':'Libérez votre créativité, laissez la terre parler.<small>— Sylvia &amp; Déborah, fondatrices</small>')+'</p></div>'+
-  '<div class="r"><div class="im">'+(sk?'<span>photo<br>mère &amp; fille</span>':'')+'</div><p class="cp">'+(sk?'<u></u>':'↑ Sylvia &amp; Déborah')+'</p></div></div>'+
-  (sk?'<span class="nt n2">leur vraie photo,<br>pas une banque d\'images ↑</span>':'')+
+// Screenshots live in public/captures, in two widths (see scripts/capture.mjs).
+const shot = (slug: string, alt: string, cls: string, eager = false) =>
+  `<img class="${cls}" src="/captures/${slug}-800.webp" srcset="/captures/${slug}-800.webp 800w, /captures/${slug}.webp 1600w" ` +
+  `sizes="(max-width:780px) 92vw, 640px" width="1600" height="1040" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false">`
+
+const capture = (site: LiveSite, eager: boolean) =>
+  `<div class="pg fin" style="--pb:${site.bg}">${shot(site.shot, `Page d'accueil du site ${site.name}`, 'shot', eager)}</div>`
+
+// Atelier Terre Libre gets a hand-drawn sketch of its own, it is also the one shown in the hero.
+function terreLibreSketch(): string {
+  return '<div class="pg sk">'+
+  '<div class="ph1"><span class="lg"><b></b><em>logo</em></span><span class="nv"><u></u><u></u><u></u><u></u><s>cours d\'essai</s></span></div>'+
+  '<div class="mt"><u></u><u></u></div>'+
+  '<div class="bd"><div class="l"><p class="h">terre<br><i>LIBRE</i></p><p class="ct"><s>découvrir les cours</s><u></u></p><p class="q"><span>ici, une phrase<br>des fondatrices</span></p></div>'+
+  '<div class="r"><div class="im"><span>photo<br>mère &amp; fille</span></div><p class="cp"><u></u></p></div></div>'+
+  '<span class="nt n2">leur vraie photo,<br>pas une banque d\'images ↑</span>'+
   '</div>';
 }
 
-function clientPage(site: LiveSite, sk: boolean): string {
+function sketch(site: LiveSite): string {
   const p = site.page
-  if (p.layout === 'terre-libre') return terreLibre(sk)
-  const nav = p.nav.map((n) => (sk ? '<u></u>' : `<u>${n}</u>`)).join('')
-  const title = `<p class="m-t" style="${sk ? '' : p.font}">${p.wordmark}</p>`
-  const cta = p.cta ? `<p class="m-c"><s>${sk ? p.cta.toLowerCase() : p.cta}</s></p>` : ''
-  const sub = p.sub ? `<p class="m-s">${sk ? '<u></u><u></u>' : p.sub}</p>` : ''
+  if (p.layout === 'terre-libre') return terreLibreSketch()
+  const nav = p.nav.map(() => '<u></u>').join('')
+  const title = `<p class="m-t">${p.wordmark}</p>`
+  const cta = p.cta ? `<p class="m-c"><s>${p.cta.toLowerCase()}</s></p>` : ''
+  const sub = p.sub ? '<p class="m-s"><u></u><u></u></p>' : ''
   const photo = `<div class="m-i"><span>${p.photo ?? 'photo'}</span></div>`
   const body =
     p.layout === 'split' ? `<div class="m-l">${title}${sub}${cta}</div>${photo}`
     : p.layout === 'full' ? `${photo}${title}`
     : `${title}${sub}${cta}`
-  return `<div class="pg mp m-${p.layout} ${sk ? 'sk' : 'fin'}" style="--pb:${site.bg};--pf:${site.fg}">` +
-    `<div class="m-h"><em class="m-lg" style="${sk ? '' : p.font}">${sk ? 'logo' : p.wordmark}</em><span class="m-nv">${nav}</span></div>` +
-    `<div class="m-b">${body}</div>${sk ? `<span class="nt n2">${p.note}</span>` : ''}</div>`
+  return `<div class="pg mp m-${p.layout} sk"><div class="m-h"><em class="m-lg">logo</em><span class="m-nv">${nav}</span></div>` +
+    `<div class="m-b">${body}</div><span class="nt n2">${p.note}</span></div>`
 }
 
-function croquis(site: LiveSite, caption: boolean, cls = ''): string {
+function croquis(site: LiveSite, caption: boolean, cls = '', eager = false): string {
   return `<div class="cq ${cls}"><div class="cq-w"><div class="cq-bar"><i></i><i></i><i></i><span>${site.domain}</span></div>` +
-    `<div class="cq-v">${clientPage(site, true)}${clientPage(site, false)}` +
+    `<div class="cq-v">${sketch(site)}${capture(site, eager)}` +
     `<div class="cq-d" role="slider" tabindex="0" aria-label="Du croquis au site en ligne, ${site.name}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="48">` +
     `<b><svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5"/></svg></b></div></div></div>` +
     (caption ? '<p class="cq-c"><span>Le croquis</span><span>Le site en ligne</span></p>' : '') + '</div>'
@@ -73,6 +80,7 @@ function bindCroquis(cq: HTMLElement, intro: boolean) {
 /* ── sections ── */
 
 const blurWin = (p: WipProject) =>
+  p.shot ? shot(p.shot, '', 'win') :
   `<span class="win" style="--t:${p.bg};--f:${p.fg}"><span class="bar"><i></i><i></i><i></i></span><span class="mark" style="${p.font}">${p.name}</span><span class="lines"><b></b><b></b><b></b></span></span>`
 
 function header(): string {
@@ -84,7 +92,7 @@ function header(): string {
 
 function hero(): string {
   const terre = LIVE.find((s) => s.page.layout === 'terre-libre')!
-  return `<section class="wrap hero"><div class="top"><h1>${lines(['Mikaya', 'Yevou'])}</h1>${croquis(terre, true, 'rv')}</div>` +
+  return `<section class="wrap hero"><div class="top"><h1>${lines(['Mikaya', 'Yevou'])}</h1>${croquis(terre, true, 'rv', true)}</div>` +
     `<div class="lede"><p class="big rv" style="--d:3">Je conçois et développe des sites sur-mesure pour des marques, des créatifs et des indépendants.</p>` +
     `<div class="rv" style="--d:4"><p class="small">Développeur full stack à Paris. Je prends un site de A à Z, du design au code jusqu'à la mise en ligne, et je me sers de l'IA quand elle sert vraiment.</p>` +
     `<a class="btn" href="#contact">Me contacter</a></div></div></section>`

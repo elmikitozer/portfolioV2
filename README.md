@@ -12,6 +12,12 @@ Vite et TypeScript, sans framework. Le CSS est écrit à la main dans `src/style
 - `src/main.ts` : le rendu des sections et les animations (croquis, empilement des cartes, tranches).
 - `src/style.css` : toute la mise en forme. Les couleurs du site sont les variables en haut du fichier.
 
+## Captures des sites
+
+Les cartes montrent de vraies captures, rangées dans `public/captures` (`<nom>.webp` en 1600 px et `<nom>-800.webp`). Le nom est le champ `shot` de `src/data.ts`.
+
+`scripts/capture.mjs` les refait toutes : il ouvre la page d'accueil de chaque site et enregistre les deux tailles. La liste des sites et de leurs adresses est en haut du script.
+
 ## Commandes
 
 ```bash
@@ -22,6 +28,5 @@ npm run build    # vérification TypeScript puis build dans dist/
 
 ## À faire
 
-- Remplacer les pages dessinées dans les cartes par de vraies captures des sites.
 - Remplacer le monogramme provisoire « MY » par le logo définitif (`public/favicon.svg` et l'en-tête).
 - Version anglaise.

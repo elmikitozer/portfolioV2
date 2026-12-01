@@ -69,6 +69,7 @@ h2.t{font:500 clamp(30px,4.6vw,60px)/1 var(--font);letter-spacing:-.035em}
 .wip-h{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:clamp(22px,3vw,40px)}
 .tag{display:inline-block;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#1b1b1b;font-size:13.5px;font-weight:500;white-space:nowrap}
 .blur .win{filter:blur(13px) saturate(1.15);transform:scale(1.08)}
+img.win{object-fit:cover;object-position:top}
 .wn{font:500 clamp(20px,2.1vw,26px)/1.1 var(--font);letter-spacing:-.025em}
 .wd2{color:var(--mute);font-size:16px;margin-top:4px}
 .acc{display:flex;gap:10px;height:clamp(320px,40vw,470px)}
@@ -129,7 +130,6 @@ h2.t{font:500 clamp(30px,4.6vw,60px)/1 var(--font);letter-spacing:-.035em}
 .m-full .m-i{position:absolute;inset:0 4em 5em;border-radius:.6em}
 .m-full .m-t{position:absolute;left:0;right:0;top:34%;width:max-content;max-width:80%;margin-inline:auto;text-align:center}
 .m-center .m-b{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6em 7em}
-.mp.fin .m-i span{display:none}
 /* croquis to site: one page drawn twice (pencil skin, real skin), a blade of frosted
    glass follows the pointer and wipes from one to the other */
 .cq{min-width:0;--x:48}
@@ -141,7 +141,9 @@ h2.t{font:500 clamp(30px,4.6vw,60px)/1 var(--font);letter-spacing:-.035em}
 .pg{position:absolute;inset:0;font-size:1cqw;overflow:hidden}
 .pg u,.pg s{text-decoration:none}
 .pg i,.pg em{font-style:normal}
-.fin{background:#f1dd6a;color:#1a1814;font-family:var(--font);clip-path:inset(0 0 0 calc(var(--x)*1%))}
+/* the finished side is the real screenshot; the site's own colour shows while it loads */
+.fin{background:var(--pb,#fff);clip-path:inset(0 0 0 calc(var(--x)*1%))}
+.fin .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
 .sk{background:var(--paper) radial-gradient(circle,rgba(107,81,72,.28) .6px,transparent 1px) 0 0/2.4em 2.4em;color:var(--pencil);font-family:var(--hand);filter:url(#wob)}
 .ph1{display:flex;align-items:center;justify-content:space-between;height:9em;padding:0 4em}
 .lg{display:flex;align-items:center;gap:1.1em}
@@ -163,7 +165,7 @@ h2.t{font:500 clamp(30px,4.6vw,60px)/1 var(--font);letter-spacing:-.035em}
 .q{margin-top:3em;padding-left:1.7em;border-left:2px solid rgba(26,24,20,.2);font:italic 400 2.35em/1.3 "Newsreader",Georgia,serif}
 .q small{display:block;margin-top:.7em;font:400 .5em/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase}
 .r{background:#faf7ee;padding:4.2em 3em 0;min-width:0}
-.im{height:36em;border-radius:.5em;background:#d6cfbf url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 180%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Cdefs%3E%3ClinearGradient id=%22w%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23e4dccb%22/%3E%3Cstop offset=%221%22 stop-color=%22%23c9bfa9%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22a%22 x1=%220%22 x2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23c98a62%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%23b06f49%22/%3E%3Cstop offset=%221%22 stop-color=%22%237d4a31%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22b%22 x1=%220%22 x2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23f3ead8%22/%3E%3Cstop offset=%22.6%22 stop-color=%22%23e2d5bd%22/%3E%3Cstop offset=%221%22 stop-color=%22%23b9a98c%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22c%22 x1=%220%22 x2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%238f9a84%22/%3E%3Cstop offset=%221%22 stop-color=%22%23586351%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22200%22 height=%22180%22 fill=%22url(%23w)%22/%3E%3Crect y=%22132%22 width=%22200%22 height=%2248%22 fill=%22%23a58f74%22/%3E%3Crect y=%22132%22 width=%22200%22 height=%225%22 fill=%22%238c765c%22/%3E%3Cellipse cx=%2262%22 cy=%22134%22 rx=%2230%22 ry=%224%22 fill=%22%236f5b45%22 opacity=%22.45%22/%3E%3Cellipse cx=%22128%22 cy=%22134%22 rx=%2224%22 ry=%223.5%22 fill=%22%236f5b45%22 opacity=%22.45%22/%3E%3Cellipse cx=%22170%22 cy=%22134%22 rx=%2217%22 ry=%223%22 fill=%22%236f5b45%22 opacity=%22.45%22/%3E%3Cpath d=%22M50 46h24c0 12 4 16 12 28 10 15 8 44-8 58H46c-16-14-18-43-8-58 8-12 12-16 12-28z%22 fill=%22url(%23a)%22/%3E%3Cellipse cx=%2262%22 cy=%2246%22 rx=%2212%22 ry=%223.4%22 fill=%22%236b3f2a%22/%3E%3Cpath d=%22M104 96h48c0 22-8 36-24 36s-24-14-24-36z%22 fill=%22url(%23b)%22/%3E%3Cellipse cx=%22128%22 cy=%2296%22 rx=%2224%22 ry=%225%22 fill=%22%23cdbfa5%22/%3E%3Cpath d=%22M158 110h24v16c0 4-3 6-6 6h-12c-3 0-6-2-6-6z%22 fill=%22url(%23c)%22/%3E%3Cellipse cx=%22170%22 cy=%22110%22 rx=%2212%22 ry=%222.8%22 fill=%22%234b5545%22/%3E%3C/svg%3E") center/cover}
+.im{height:36em;border-radius:.5em}
 .cp{margin-top:1.3em;font:400 1.15em/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
 /* pencil skin */
 .sk .lg b{background:none;color:inherit;border:1.6px solid}
@@ -191,8 +193,6 @@ h2.t{font:500 clamp(30px,4.6vw,60px)/1 var(--font);letter-spacing:-.035em}
 .cq-d b{position:absolute;top:50%;left:0;width:46px;height:46px;margin:-23px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid #fff;box-shadow:0 10px 24px -8px rgba(58,36,30,.45);color:var(--ink)}
 .cq-c{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-size:14.5px;color:var(--mute)}
 
-/* the generic page keeps its own colours on the finished side */
-.mp.fin{background:var(--pb);color:var(--pf);font-family:var(--font)}
 .mp .m-c s{white-space:nowrap}
 /* pencil skin of the generic page (after .sk so it wins) */
 .mp.sk .m-lg{font:700 3.5em/1 var(--hand)}
