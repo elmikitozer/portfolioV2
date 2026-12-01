@@ -49,7 +49,9 @@ h2.t{font:500 clamp(30px,4.6vw,60px)/1 var(--font);letter-spacing:-.035em}
 /* hero: name on the left, the sketch-to-site window on the right */
 .hero{padding-block:clamp(26px,5vw,64px) clamp(36px,6vw,80px)}
 .hero .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;align-items:center}
-.hero h1{font:600 clamp(52px,11vw,170px)/.9 var(--font);letter-spacing:-.05em;background:linear-gradient(100deg,var(--ink) 0%,var(--g4) 30%,var(--g3) 50%,var(--g4) 70%,var(--ink) 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s ease-in-out infinite alternate}
+.hero h1{font:600 clamp(52px,11vw,170px)/.9 var(--font);letter-spacing:-.05em}
+/* the gradient sits on each line itself: Safari does not paint clipped text through a clipping parent */
+.hero h1 .ln>span{background:linear-gradient(100deg,var(--ink) 0%,var(--g4) 30%,var(--g3) 50%,var(--g4) 70%,var(--ink) 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards,sheen 9s ease-in-out infinite alternate;animation-delay:calc(var(--d,0)*110ms + 150ms),0s}
 @keyframes sheen{to{background-position:100% 0}}
 .lede{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 48px;margin-top:clamp(30px,4.5vw,60px);align-items:end}
 .lede .big{font-size:clamp(22px,2.5vw,32px);line-height:1.22;letter-spacing:-.02em;max-width:24ch;font-weight:400}
@@ -211,6 +213,10 @@ img.win{object-fit:cover;object-position:top}
 
 @media (max-width:780px){
   .hdr nav{display:none}
+  .hdr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .hdr .rt{display:contents}
+  .hdr .gh{grid-column:2;grid-row:1}
+  .hdr .avail{grid-column:1/-1;grid-row:2}
   .hero .top,.lede,.stk,.abt{grid-template-columns:minmax(0,1fr)}
   .stk>div:first-child>p{font-size:16px}
   .acc{flex-direction:column;height:auto}
