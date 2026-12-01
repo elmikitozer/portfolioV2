@@ -31,14 +31,14 @@ export default function Projects() {
     return () => ctx.revert()
   }, [])
 
-  const proWithDesc = professionalProjects.map((p, i) => ({
+  const proWithDesc = professionalProjects.map(p => ({
     ...p,
-    description: t.projects.proItems[i] ?? '',
+    description: t.projects.proItems[p.id] ?? '',
   }))
 
-  const personalWithDesc = personalProjects.map((p, i) => ({
+  const personalWithDesc = personalProjects.map(p => ({
     ...p,
-    description: t.projects.personalItems[i] ?? '',
+    description: t.projects.personalItems[p.id] ?? '',
   }))
 
   return (

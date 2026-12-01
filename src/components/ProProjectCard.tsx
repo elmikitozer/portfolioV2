@@ -59,7 +59,7 @@ export default function ProProjectCard({ project }: Props) {
               style={{ height: 36, maxWidth: 120, objectFit: 'contain', objectPosition: 'left center', opacity: 0.9, filter: project.logoInvert ? 'brightness(0) invert(1)' : undefined }}
             />
           ) : (
-            <span className="font-mono text-xs text-white/20">{project.domain}</span>
+            <span aria-hidden="true" />{/* no logo: the domain is already shown below */}
           )}
           <span
             className="opacity-0 group-hover:opacity-60 transition-opacity duration-200"

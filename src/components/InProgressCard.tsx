@@ -106,7 +106,7 @@ export default function InProgressCard({ project }: Props) {
               }}
             />
           ) : (
-            <span className="font-mono text-xs text-white/30">{project.domain}</span>
+            <span aria-hidden="true" />{/* no logo: the domain is already shown below */}
           )}
           <div className="flex items-center gap-2">
             <span className="font-mono text-xs tracking-wider" style={{ color: 'rgba(0,255,255,0.6)' }}>
