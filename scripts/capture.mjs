@@ -6,15 +6,17 @@ import { chromium } from 'playwright'
 import sharp from 'sharp'
 import { mkdir } from 'node:fs/promises'
 
-// slug (the `shot` field in src/data.ts) → page to capture; `wait` overrides the settle time in ms
+// slug (the `shot` field in src/data.ts) → page to capture; `wait` overrides the settle time in ms.
+// `cookies` and `session` (sessionStorage) are set before the page loads: the two drinks sites keep their
+// age check in a cookie, so setting it shows the home page a returning visitor sees instead of the gate.
 const SITES = [
   { slug: 'pv-studio', url: 'https://www.perrinevaelroquerestudio.com/' },
   { slug: 'gil-anselmi', url: 'https://gilanselmi.com' },
-  { slug: 'baylinc', url: 'https://baylinc.fr' },
+  { slug: 'baylinc', url: 'https://baylinc.fr', cookies: { 'baylinc-age': '1' }, session: { 'baylinc-splash': '1' } },
   { slug: 'atelier-terre-libre', url: 'https://www.atelier-terre-libre.fr' },
   { slug: 'hugo-daquin', url: 'https://daquin-avocat.fr' },
   { slug: 'ld-productions', url: 'https://www.ld.productions' },
-  { slug: 'dix-huit-zero-cinq', url: 'https://www.dixhuitzerocinq.com' },
+  { slug: 'dix-huit-zero-cinq', url: 'https://www.dixhuitzerocinq.com', cookies: { age_verified: 'true' } },
   { slug: 'cherubins', url: 'https://cherubins.vercel.app' },
   { slug: 'natacha-goudchaux', url: 'https://natachagoudchaux.vercel.app' },
 ]
@@ -33,6 +35,12 @@ let failed = 0
 for (const site of todo) {
   const page = await context.newPage()
   try {
+    if (site.cookies) await context.addCookies(Object.entries(site.cookies).map(([name, value]) => ({ name, value, url: site.url })))
+    if (site.session) {
+      await page.addInitScript((items) => {
+        try { for (const [k, v] of Object.entries(items)) sessionStorage.setItem(k, v) } catch {}
+      }, site.session)
+    }
     await page.goto(site.url, { waitUntil: 'networkidle', timeout: 45_000 })
       .catch((e) => console.warn(site.slug, 'did not go idle:', e.message.split('\n')[0]))
     await page.evaluate(() => document.fonts.ready)

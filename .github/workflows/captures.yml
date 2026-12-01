@@ -4,6 +4,11 @@ name: Captures des sites
 
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: "Sites à refaire, séparés par des virgules (vide = tous). Ex. baylinc,gil-anselmi"
+        required: false
+        default: ""
   push:
     branches: [v4]
     paths:
@@ -32,6 +37,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Capturer les sites
         run: node scripts/capture.mjs
+        env:
+          ONLY: ${{ inputs.only }}
       - name: Enregistrer les captures
         if: always()
         run: |
