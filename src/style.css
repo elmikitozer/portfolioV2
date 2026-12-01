@@ -130,6 +130,7 @@ img.win{object-fit:cover;object-position:top}
 .m-grid .m-b{display:flex;gap:1.5em;padding:0 2.4em}
 .m-grid .m-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:1.5em;margin-bottom:-6em}
 .m-grid .m-i{min-height:0}
+.m-grid .m-col:only-child .m-i span{margin-right:52%}
 .m-grid .nt{padding:.1em .4em;background:var(--paper)}
 .m-center .m-b{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6em 7em}
 /* croquis to site: one page drawn twice (pencil skin, real skin), a blade of frosted
