@@ -9,10 +9,11 @@ import { mkdir } from 'node:fs/promises'
 // slug (the `shot` field in src/data.ts) → page to capture; `wait` overrides the settle time in ms.
 // `cookies` and `session` (sessionStorage) are set before the page loads: the two drinks sites keep their
 // age check in a cookie, so setting it shows the home page a returning visitor sees instead of the gate.
+// `click` is the label of a button to press once the page is loaded (declining a cookie banner).
 const SITES = [
   { slug: 'pv-studio', url: 'https://www.perrinevaelroquerestudio.com/' },
   { slug: 'gil-anselmi', url: 'https://gilanselmi.com' },
-  { slug: 'baylinc', url: 'https://baylinc.fr', cookies: { 'baylinc-age': '1' }, session: { 'baylinc-splash': '1' } },
+  { slug: 'baylinc', url: 'https://baylinc.fr', cookies: { 'baylinc-age': '1' }, session: { 'baylinc-splash': '1' }, click: 'Tout refuser' },
   { slug: 'atelier-terre-libre', url: 'https://www.atelier-terre-libre.fr' },
   { slug: 'hugo-daquin', url: 'https://daquin-avocat.fr' },
   { slug: 'ld-productions', url: 'https://www.ld.productions' },
@@ -44,6 +45,10 @@ for (const site of todo) {
     await page.goto(site.url, { waitUntil: 'networkidle', timeout: 45_000 })
       .catch((e) => console.warn(site.slug, 'did not go idle:', e.message.split('\n')[0]))
     await page.evaluate(() => document.fonts.ready)
+    if (site.click) {
+      await page.getByRole('button', { name: site.click }).first().click({ timeout: 8000 })
+        .catch((e) => console.warn(site.slug, 'button not found:', site.click, e.message.split('\n')[0]))
+    }
     await page.waitForTimeout(site.wait ?? 6000) // intro animations, lazy images
     const png = await page.screenshot({ type: 'png' })
     await sharp(png).resize(1600).webp({ quality: 84 }).toFile(`${OUT}/${site.slug}.webp`)
