@@ -231,13 +231,14 @@ img.win{object-fit:cover;object-position:top}
 
 /* client logos in place of names */
 .stk h3{min-height:1em}
-.stk h3 .lg{display:block;height:clamp(52px,6.4vw,92px);width:auto;max-width:min(100%,340px);object-fit:contain;object-position:left center}
-.stk h3 .lg.tall{height:clamp(84px,9.5vw,136px)}
-.lg.inv{filter:brightness(0) invert(1)}
+.stk h3 .lg{display:block;width:min(100%,var(--lw));height:auto}
+.wn .lg,.vn .lg{display:block;height:1.2em;width:auto}
+.lgw.ld{flex-direction:column;align-items:flex-start;gap:.14em;font-size:clamp(46px,4.4vw,62px)}
+.lgw.ld svg{display:block;height:1.55em;width:auto}
+.lgw.ld i{font:300 .27em var(--font);letter-spacing:.3em;text-transform:uppercase}
 .lgw{display:inline-flex;align-items:center;gap:.4em}
 .lgw i{font-style:normal;flex:none}
 .lgw.hd{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
-.lgw.tl i{display:grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:#f1dd6a;box-shadow:0 0 0 1.5px #1a1814;color:#1a1814;font:italic 400 .62em 'Archivo Black','Arial Black',sans-serif;letter-spacing:-.05em}
 .lgw.ch{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.04em;color:#E3120B;font-size:1.25em;line-height:1}
 .lgw.ch i{display:grid;place-items:center;width:3.4em;height:3.4em;border-radius:50%;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.35);font-size:.34em;letter-spacing:.03em}
 .lgw.ng{font-family:Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:.02em}
