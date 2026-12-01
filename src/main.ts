@@ -1,4 +1,5 @@
 import './style.css'
+import { logo } from './logos'
 import { LIVE, WIP, LINKS, type LiveSite, type WipProject } from './data'
 
 document.documentElement.classList.add('js')
@@ -105,7 +106,7 @@ function hero(): string {
 
 function sites(): string {
   const cards = LIVE.map((s) =>
-    `<article class="stk" style="--t:${s.bg};--f:${s.fg}"><div><h3>${s.name}</h3><p>${s.description}</p>` +
+    `<article class="stk" style="--t:${s.bg};--f:${s.fg}"><div><h3>${logo(s.name)}</h3><p>${s.description}</p>` +
     `<a class="go" href="${s.url}" target="_blank" rel="noopener">Voir le site</a></div>${croquis(s, false)}</article>`).join('')
   return `<section id="sites"><div class="pin"><div class="stage"><div class="wrap"><h2 class="t">Sites en ligne</h2><div class="cards">${cards}</div></div></div></div></section>`
 }
@@ -113,7 +114,7 @@ function sites(): string {
 function enCours(): string {
   const slices = WIP.map((p, i) =>
     `<button class="ap blur${i ? '' : ' on'}" style="--t:${p.bg};--f:${p.fg}" aria-expanded="${!i}">${blurWin(p)}<span class="tag">${p.status}</span>` +
-    `<span class="vn">${p.name}</span><span class="inf"><span class="wn" style="display:block">${p.name}</span><span class="wd2" style="display:block">${p.description}</span></span></button>`).join('')
+    `<span class="vn">${logo(p.name)}</span><span class="inf"><span class="wn" style="display:block">${logo(p.name)}</span><span class="wd2" style="display:block">${p.description}</span></span></button>`).join('')
   return `<section class="sec" id="encours"><div class="wrap"><div class="wip-h"><h2 class="t rv">En cours</h2></div><div class="acc rv">${slices}</div></div></section>`
 }
 
