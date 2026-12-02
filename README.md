@@ -10,6 +10,7 @@ Vite et TypeScript, sans framework. Le CSS est écrit à la main dans `src/style
 
 - `src/data.ts` : les projets (sites en ligne, projets en cours), leurs couleurs et les liens de contact.
 - `src/main.ts` : le rendu des sections et les animations (croquis, empilement des cartes, tranches).
+- `src/i18n.ts` : les textes de l'interface en français et en anglais. Les textes des projets sont dans `src/data.ts` (champs `fr` / `en`). La langue se change avec `?lang=en` ou `?lang=fr`, et le choix est retenu.
 - `src/style.css` : toute la mise en forme. Les couleurs du site sont les variables en haut du fichier.
 
 ## Captures des sites
@@ -29,4 +30,3 @@ npm run build    # vérification TypeScript puis build dans dist/
 ## À faire
 
 - Remplacer le monogramme provisoire « MY » par le logo définitif (`public/favicon.svg` et l'en-tête).
-- Version anglaise.

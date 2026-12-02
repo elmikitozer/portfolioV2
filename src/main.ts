@@ -1,6 +1,9 @@
 import './style.css'
 import { logo } from './logos'
 import { LIVE, WIP, LINKS, HERO_ROTATION, HERO_INTERVAL, type LiveSite, type WipProject } from './data'
+import { lang, t, tr, applyDocument } from './i18n'
+
+applyDocument()
 
 document.documentElement.classList.add('js')
 const RM = matchMedia('(prefers-reduced-motion:reduce)').matches
@@ -20,16 +23,16 @@ const shot = (slug: string, alt: string, cls: string, eager = false) =>
   `sizes="(max-width:780px) 92vw, 640px" width="1600" height="1040" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false">`
 
 const capture = (site: LiveSite, eager: boolean) =>
-  `<div class="pg fin" style="--pb:${site.bg}">${shot(site.shot, `Page d'accueil du site ${site.name}`, 'shot', eager)}</div>`
+  `<div class="pg fin" style="--pb:${site.bg}">${shot(site.shot, t('shotAlt') + site.name, 'shot', eager)}</div>`
 
 // Atelier Terre Libre gets a hand-drawn sketch of its own, it is also the one shown in the hero.
 function terreLibreSketch(): string {
   return '<div class="pg sk">'+
   '<div class="ph1"><span class="lg"><b></b><em>logo</em></span><span class="nv"><u></u><u></u><u></u><u></u><s>cours d\'essai</s></span></div>'+
   '<div class="mt"><u></u><u></u></div>'+
-  '<div class="bd"><div class="l"><p class="h">terre<br><i>LIBRE</i></p><p class="ct"><s>découvrir les cours</s><u></u></p><p class="q"><span>ici, une phrase<br>des fondatrices</span></p></div>'+
-  '<div class="r"><div class="im"><span>photo<br>mère &amp; fille</span></div><p class="cp"><u></u></p></div></div>'+
-  '<span class="nt n2">leur vraie photo,<br>pas une banque d\'images ↑</span>'+
+  '<div class="bd"><div class="l"><p class="h">terre<br><i>LIBRE</i></p><p class="ct"><s>découvrir les cours</s><u></u></p><p class="q"><span>'+t('tlQuote')+'</span></p></div>'+
+  '<div class="r"><div class="im"><span>'+t('tlPhoto')+'</span></div><p class="cp"><u></u></p></div></div>'+
+  '<span class="nt n2">'+t('tlNote')+'</span>'+
   '</div>';
 }
 
@@ -40,18 +43,19 @@ function sketch(site: LiveSite): string {
   const title = `<p class="m-t">${p.wordmark}</p>`
   const cta = p.cta ? `<p class="m-c"><s>${p.cta.toLowerCase()}</s></p>` : ''
   const sub = p.sub ? '<p class="m-s"><u></u><u></u></p>' : ''
-  const photo = `<div class="m-i"><span>${p.photo ?? 'photo'}</span></div>`
+  const label = p.photo ? tr(p.photo) : 'photo'
+  const photo = `<div class="m-i"><span>${label}</span></div>`
   // a mosaic of photo boxes; the label goes in the tallest box of the second column (or of the only one)
   const grid = () => (p.grid ?? []).map((col, c, cols) => {
     const tall = c === Math.min(1, cols.length - 1) ? col.indexOf(Math.max(...col)) : -1
-    return `<div class="m-col">${col.map((h, i) => `<div class="m-i" style="flex:${h}">${i === tall ? `<span>${p.photo ?? 'photo'}</span>` : ''}</div>`).join('')}</div>`
+    return `<div class="m-col">${col.map((h, i) => `<div class="m-i" style="flex:${h}">${i === tall ? `<span>${label}</span>` : ''}</div>`).join('')}</div>`
   }).join('')
   const body =
     p.layout === 'split' ? `<div class="m-l">${title}${sub}${cta}</div>${photo}`
     : p.layout === 'grid' ? grid()
     : `${title}${sub}${cta}`
   return `<div class="pg mp m-${p.layout} sk"><div class="m-h"><em class="m-lg">logo</em><span class="m-nv">${nav}</span></div>` +
-    `<div class="m-b">${body}</div><span class="nt n2">${p.note}</span></div>`
+    `<div class="m-b">${body}</div><span class="nt n2">${tr(p.note)}</span></div>`
 }
 
 const bar = (domain: string) => `<div class="cq-bar"><i></i><i></i><i></i><span>${domain}</span></div>`
@@ -62,9 +66,9 @@ function croquis(list: LiveSite[]): string {
     `<div class="cq-s${i ? '' : ' on'}" data-domain="${s.domain}" data-name="${s.name}">${sketch(s)}${capture(s, !i)}</div>`).join('')
   return `<div class="cq rv"><div class="cq-w">${bar(list[0].domain)}` +
     `<div class="cq-v">${slides}` +
-    `<div class="cq-d" role="slider" tabindex="0" aria-label="Du croquis au site en ligne, ${list[0].name}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="48">` +
+    `<div class="cq-d" role="slider" tabindex="0" aria-label="${t('sliderLabel')}${list[0].name}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="48">` +
     `<b><svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5"/></svg></b></div></div></div>` +
-    '<p class="cq-c"><span>Le croquis</span><span>Le site en ligne</span></p></div>'
+    `<p class="cq-c"><span>${t('sketch')}</span><span>${t('live')}</span></p></div>`
 }
 
 // Site cards: the finished page only, in the same browser window.
@@ -98,48 +102,54 @@ const blurWin = (p: WipProject) =>
   p.shot ? shot(p.shot, '', 'win') :
   `<span class="win" style="--t:${p.bg};--f:${p.fg}"><span class="bar"><i></i><i></i><i></i></span><span class="mark" style="${p.font}">${p.name}</span><span class="lines"><b></b><b></b><b></b></span></span>`
 
+// FR/EN switch: plain links, so it also works without JavaScript and an English link can be shared.
+const langSwitch = () =>
+  `<div class="lang" role="group" aria-label="${t('langLabel')}">` +
+  (['fr', 'en'] as const).map((l) => `<a href="?lang=${l}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('') +
+  '</div>'
+
 function header(): string {
   return `<header class="wrap hdr"><a class="me" href="#top"><i aria-hidden="true">MY</i>Mikaya Yevou</a>` +
-    `<nav><a href="#sites">Sites</a><a href="#encours">En cours</a><a href="#apropos">À propos</a><a href="#contact">Contact</a></nav>` +
-    `<div class="rt"><div class="avail"><span>Paris, disponible en janvier 2027</span></div>` +
-    `<a class="gh" href="${LINKS.github}" target="_blank" rel="noopener" aria-label="GitHub">${GH_ICON(20)}</a></div></header>`
+    `<nav><a href="#sites">${t('navSites')}</a><a href="#encours">${t('navWip')}</a><a href="#apropos">${t('navAbout')}</a><a href="#contact">${t('navContact')}</a></nav>` +
+    `<div class="rt"><div class="avail"><span>${t('avail')}</span></div>${langSwitch()}</div></header>`
 }
 
 function hero(): string {
   const picks = HERO_ROTATION.map((n) => LIVE.find((s) => s.name === n)).filter((s): s is LiveSite => !!s)
   return `<section class="wrap hero"><div class="top"><h1>${lines(['Mikaya', 'Yevou'])}</h1>${croquis(picks.length ? picks : LIVE.slice(0, 1))}</div>` +
-    `<div class="lede"><p class="big rv" style="--d:3">Je conçois et développe des sites sur-mesure pour des marques, des créatifs et des indépendants.</p>` +
-    `<div class="rv" style="--d:4"><p class="small">Développeur full stack à Paris. Je prends un site de A à Z, du design au code jusqu'à la mise en ligne, et je me sers de l'IA quand elle sert vraiment.</p>` +
-    `<a class="btn" href="#contact">Me contacter</a></div></div></section>`
+    `<div class="lede"><p class="big rv" style="--d:3">${t('heroBig')}</p>` +
+    `<div class="rv" style="--d:4"><p class="small">${t('heroSmall')}</p>` +
+    `<p class="cdi">${t('cdi')}</p>` +
+    `<a class="btn" href="mailto:${LINKS.email}">${t('contactMe')}</a></div></div></section>`
 }
 
 function sites(): string {
   const cards = LIVE.map((s) =>
-    `<article class="stk" style="--t:${s.bg};--f:${s.fg}"><div><h3>${logo(s.name)}</h3><p>${s.description}</p>` +
-    `<a class="go" href="${s.url}" target="_blank" rel="noopener">Voir le site</a></div>${pageShot(s)}</article>`).join('')
-  return `<section id="sites"><div class="pin"><div class="stage"><div class="wrap"><h2 class="t">Sites en ligne</h2><div class="cards">${cards}</div></div></div></div></section>`
+    `<article class="stk" style="--t:${s.bg};--f:${s.fg}"><div><h3>${logo(s.name)}</h3><p>${tr(s.description)}</p>` +
+    `<a class="go" href="${s.url}" target="_blank" rel="noopener">${t('visit')}</a></div>${pageShot(s)}</article>`).join('')
+  return `<section id="sites"><div class="pin"><div class="stage"><div class="wrap"><h2 class="t">${t('sitesTitle')}</h2><div class="cards">${cards}</div></div></div></div></section>`
 }
 
 function enCours(): string {
   const slices = WIP.map((p, i) =>
-    `<button class="ap blur${i ? '' : ' on'}" style="--t:${p.bg};--f:${p.fg}" aria-expanded="${!i}">${blurWin(p)}<span class="tag">${p.status}</span>` +
-    `<span class="vn">${logo(p.name)}</span><span class="inf"><span class="wn" style="display:block">${logo(p.name)}</span><span class="wd2" style="display:block">${p.description}</span></span></button>`).join('')
-  return `<section class="sec" id="encours"><div class="wrap"><div class="wip-h"><h2 class="t rv">En cours</h2></div><div class="acc rv">${slices}</div></div></section>`
+    `<button class="ap blur${i ? '' : ' on'}" style="--t:${p.bg};--f:${p.fg}" aria-expanded="${!i}">${blurWin(p)}<span class="tag">${tr(p.status)}</span>` +
+    `<span class="vn">${logo(p.name)}</span><span class="inf"><span class="wn" style="display:block">${logo(p.name)}</span><span class="wd2" style="display:block">${tr(p.description)}</span></span></button>`).join('')
+  return `<section class="sec" id="encours"><div class="wrap"><div class="wip-h"><h2 class="t rv">${t('wipTitle')}</h2></div><div class="acc rv">${slices}</div></div></section>`
 }
 
 function aPropos(): string {
-  return `<section class="sec" id="apropos"><div class="wrap"><h2 class="t rv">À propos</h2><div class="abw"><div class="abt">` +
-    `<div class="rv"><p class="say">Un parcours entre la finance, l'ingénierie et le design. Je m'occupe de tout le site : la forme, le code, et ce qui se passe après la mise en ligne.</p>` +
-    `<p class="more">Je sais mener un projet seul de A à Z, de la maquette à la mise en production, comme m'intégrer à une équipe produit. Je me sers de l'IA au quotidien, pour aller plus vite sur le code et pour construire des fonctionnalités qui en ont vraiment besoin.</p></div>` +
-    `<ul class="rv" style="--d:1"><li><b>Expérience</b><span>Ingénieur full stack et IA chez Market Pay. Analyste chez Thales.</span></li>` +
-    `<li><b>Formation</b><span>École 42 Paris. ESCP, Option E (entrepreneuriat). Master 2 Finance.</span></li>` +
-    `<li><b>Outils</b><span>Next.js, React, TypeScript, Sanity, Java, Python, APIs d'IA</span></li>` +
-    `<li><b>Langues</b><span>Français, anglais. Basé à Paris.</span></li></ul></div></div></div></section>`
+  return `<section class="sec" id="apropos"><div class="wrap"><h2 class="t rv">${t('aboutTitle')}</h2><div class="abw"><div class="abt">` +
+    `<div class="rv"><p class="say">${t('aboutSay')}</p>` +
+    `<p class="more">${t('aboutMore')}</p></div>` +
+    `<ul class="rv" style="--d:1"><li><b>${t('xpLabel')}</b><span>${t('xp')}</span></li>` +
+    `<li><b>${t('eduLabel')}</b><span>${t('edu')}</span></li>` +
+    `<li><b>${t('toolsLabel')}</b><span>${t('tools')}</span></li>` +
+    `<li><b>${t('langsLabel')}</b><span>${t('langs')}</span></li></ul></div></div></div></section>`
 }
 
 function contact(): string {
-  return `<footer class="foot" id="contact"><div class="wrap"><h2>${lines(['Travaillons', 'ensemble.'])}</h2>` +
-    `<p class="sub">Un site à créer ou un poste à pourvoir, écrivez-moi.</p>` +
+  return `<footer class="foot" id="contact"><div class="wrap"><h2>${lines(t('footTitle').split('|'))}</h2>` +
+    `<p class="sub">${t('footSub')}</p>` +
     `<a class="mail" href="mailto:${LINKS.email}">${LINKS.email}</a><div class="acts">` +
     `<a class="ic" href="${LINKS.github}" target="_blank" rel="noopener" aria-label="GitHub">${GH_ICON(26)}</a>` +
     `<a class="ic" href="${LINKS.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn"><b>in</b></a>` +
@@ -175,7 +185,7 @@ function rotateHero(cq: HTMLElement) {
     i = (i + 1) % slides.length
     slides[i].classList.add('on')
     domain.textContent = slides[i].dataset.domain!
-    blade.setAttribute('aria-label', `Du croquis au site en ligne, ${slides[i].dataset.name}`)
+    blade.setAttribute('aria-label', t('sliderLabel') + slides[i].dataset.name)
   }, HERO_INTERVAL)
 }
 rotateHero(heroCq)
@@ -225,7 +235,9 @@ slices.forEach((a) => {
 })
 
 // floating contact button: shows once past the hero, hides over the contact block
-const fab = document.querySelector<HTMLElement>('.fab')!
+const fab = document.querySelector<HTMLAnchorElement>('.fab')!
+fab.textContent = t('contactMe')
+fab.href = `mailto:${LINKS.email}`
 const foot = app.querySelector<HTMLElement>('.foot')!
 const fabState = () => fab.classList.toggle('on', window.scrollY > 500 && foot.getBoundingClientRect().top > window.innerHeight * 0.75)
 window.addEventListener('scroll', fabState, { passive: true })
