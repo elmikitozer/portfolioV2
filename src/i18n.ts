@@ -47,6 +47,9 @@ const UI = {
   contactMe: { fr: 'Me contacter', en: 'Get in touch' },
   sketch: { fr: 'Le croquis', en: 'The sketch' },
   live: { fr: 'Le site en ligne', en: 'The live site' },
+  valueText: { fr: '{n} % du site en ligne visible', en: '{n}% of the live site showing' },
+  elsewhere: { fr: 'Ailleurs', en: 'Elsewhere' },
+  ogDesc: { fr: 'Sites sur-mesure pour des marques, des créatifs et des indépendants.', en: 'Custom websites for brands, creatives and independents.' },
   sliderLabel: { fr: 'Du croquis au site en ligne, ', en: 'From sketch to live site, ' },
   shotAlt: { fr: 'Page d\'accueil du site ', en: 'Home page of the website ' },
   sitesTitle: { fr: 'Sites en ligne', en: 'Live sites' },
@@ -92,4 +95,6 @@ export function applyDocument() {
   const set = (sel: string, v: string) => document.querySelector(sel)?.setAttribute('content', v)
   set('meta[name="description"]', t('metaDesc'))
   set('meta[property="og:title"]', t('title'))
+  set('meta[property="og:description"]', t('ogDesc'))
+  set('meta[property="og:image:alt"]', t('title'))
 }

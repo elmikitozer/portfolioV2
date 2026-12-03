@@ -27,7 +27,7 @@ const capture = (site: LiveSite, eager: boolean) =>
 
 // Atelier Terre Libre gets a hand-drawn sketch of its own, it is also the one shown in the hero.
 function terreLibreSketch(): string {
-  return '<div class="pg sk">'+
+  return '<div class="pg sk" aria-hidden="true">'+
   '<div class="ph1"><span class="lg"><b></b><em>logo</em></span><span class="nv"><u></u><u></u><u></u><u></u><s>cours d\'essai</s></span></div>'+
   '<div class="mt"><u></u><u></u></div>'+
   '<div class="bd"><div class="l"><p class="h">terre<br><i>LIBRE</i></p><p class="ct"><s>découvrir les cours</s><u></u></p><p class="q"><span>'+t('tlQuote')+'</span></p></div>'+
@@ -54,7 +54,7 @@ function sketch(site: LiveSite): string {
     p.layout === 'split' ? `<div class="m-l">${title}${sub}${cta}</div>${photo}`
     : p.layout === 'grid' ? grid()
     : `${title}${sub}${cta}`
-  return `<div class="pg mp m-${p.layout} sk"><div class="m-h"><em class="m-lg">logo</em><span class="m-nv">${nav}</span></div>` +
+  return `<div class="pg mp m-${p.layout} sk" aria-hidden="true"><div class="m-h"><em class="m-lg">logo</em><span class="m-nv">${nav}</span></div>` +
     `<div class="m-b">${body}</div><span class="nt n2">${tr(p.note)}</span></div>`
 }
 
@@ -80,7 +80,11 @@ function bindCroquis(cq: HTMLElement, intro: boolean) {
   const v = cq.querySelector<HTMLElement>('.cq-v')!
   const d = cq.querySelector<HTMLElement>('.cq-d')!
   let x = intro && !RM ? 97 : 48, tx = 48, raf = 0, drag = false
-  const paint = () => { cq.style.setProperty('--x', x.toFixed(2)); d.setAttribute('aria-valuenow', String(Math.round(x))) }
+  const paint = () => {
+    cq.style.setProperty('--x', x.toFixed(2))
+    d.setAttribute('aria-valuenow', String(Math.round(x)))
+    d.setAttribute('aria-valuetext', t('valueText').replace('{n}', String(100 - Math.round(x))))
+  }
   const loop = () => { raf = 0; x += (tx - x) * 0.14; if (Math.abs(tx - x) < 0.05) x = tx; paint(); if (x !== tx) raf = requestAnimationFrame(loop) }
   const go = (t: number) => { tx = Math.max(3, Math.min(97, t)); if (RM) { x = tx; paint() } else if (!raf) raf = requestAnimationFrame(loop) }
   const at = (e: PointerEvent) => { const r = v.getBoundingClientRect(); go(((e.clientX - r.left) / r.width) * 100) }
@@ -93,6 +97,8 @@ function bindCroquis(cq: HTMLElement, intro: boolean) {
   d.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') { go(tx - 6); e.preventDefault() }
     if (e.key === 'ArrowRight') { go(tx + 6); e.preventDefault() }
+    if (e.key === 'Home') { go(3); e.preventDefault() }
+    if (e.key === 'End') { go(97); e.preventDefault() }
   })
 }
 
@@ -132,16 +138,16 @@ function sites(): string {
 
 function enCours(): string {
   const slices = WIP.map((p, i) =>
-    `<button class="ap blur${i ? '' : ' on'}" style="--t:${p.bg};--f:${p.fg}" aria-expanded="${!i}">${blurWin(p)}<span class="tag">${tr(p.status)}</span>` +
-    `<span class="vn">${logo(p.name)}</span><span class="inf"><span class="wn" style="display:block">${logo(p.name)}</span><span class="wd2" style="display:block">${tr(p.description)}</span></span></button>`).join('')
-  return `<section class="sec" id="encours"><div class="wrap"><div class="wip-h"><h2 class="t rv">${t('wipTitle')}</h2></div><div class="acc rv">${slices}</div></div></section>`
+    `<button class="ap blur${i ? '' : ' on'}" style="--t:${p.bg};--f:${p.fg}" aria-expanded="${!i}" aria-label="${p.name}, ${tr(p.status)}. ${tr(p.description)}">${blurWin(p)}<span class="tag" aria-hidden="true">${tr(p.status)}</span>` +
+    `<span class="vn" aria-hidden="true">${logo(p.name)}</span><span class="inf" aria-hidden="true"><span class="wn" style="display:block">${logo(p.name)}</span><span class="wd2" style="display:block">${tr(p.description)}</span></span></button>`).join('')
+  return `<section class="sec" id="encours"><div class="wrap"><div class="wip-h"><h2 class="t">${t('wipTitle')}</h2></div><div class="acc">${slices}</div></div></section>`
 }
 
 function aPropos(): string {
-  return `<section class="sec" id="apropos"><div class="wrap"><h2 class="t rv">${t('aboutTitle')}</h2><div class="abw"><div class="abt">` +
-    `<div class="rv"><p class="say">${t('aboutSay')}</p>` +
+  return `<section class="sec" id="apropos"><div class="wrap"><h2 class="t">${t('aboutTitle')}</h2><div class="abw"><div class="abt">` +
+    `<div><p class="say">${t('aboutSay')}</p>` +
     `<p class="more">${t('aboutMore')}</p></div>` +
-    `<ul class="rv" style="--d:1"><li><b>${t('xpLabel')}</b><span>${t('xp')}</span></li>` +
+    `<ul><li><b>${t('xpLabel')}</b><span>${t('xp')}</span></li>` +
     `<li><b>${t('eduLabel')}</b><span>${t('edu')}</span></li>` +
     `<li><b>${t('toolsLabel')}</b><span>${t('tools')}</span></li>` +
     `<li><b>${t('langsLabel')}</b><span>${t('langs')}</span></li></ul></div></div></div></section>`
@@ -150,13 +156,13 @@ function aPropos(): string {
 function contact(): string {
   return `<footer class="foot" id="contact"><div class="wrap"><h2>${lines(t('footTitle').split('|'))}</h2>` +
     `<p class="sub">${t('footSub')}</p>` +
-    `<a class="mail" href="mailto:${LINKS.email}">${LINKS.email}</a><div class="acts">` +
-    `<a class="ic" href="${LINKS.github}" target="_blank" rel="noopener" aria-label="GitHub">${GH_ICON(26)}</a>` +
-    `<a class="ic" href="${LINKS.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn"><b>in</b></a>` +
-    `<a class="ic" href="${LINKS.malt}" target="_blank" rel="noopener" aria-label="Malt"><b class="ml">malt</b></a></div></div></footer>`
+    `<a class="mail" href="mailto:${LINKS.email}">${LINKS.email}</a><nav class="acts" aria-label="${t('elsewhere')}">` +
+    `<a href="${LINKS.github}" target="_blank" rel="noopener">${GH_ICON(16)}GitHub</a>` +
+    `<a href="${LINKS.linkedin}" target="_blank" rel="noopener">LinkedIn</a>` +
+    `<a href="${LINKS.malt}" target="_blank" rel="noopener">Malt</a></nav></div></footer>`
 }
 
-app.innerHTML = `${header()}<main id="top">${hero()}${sites()}${enCours()}${aPropos()}${contact()}</main>`
+app.innerHTML = `${header()}<main id="top">${hero()}${sites()}${enCours()}${aPropos()}</main>${contact()}`
 
 /* ── behaviour ── */
 
@@ -173,14 +179,15 @@ function rotateHero(cq: HTMLElement) {
   if (slides.length < 2 || RM) return
   const domain = cq.querySelector<HTMLElement>('.cq-bar span')!
   const blade = cq.querySelector<HTMLElement>('.cq-d')!
-  let i = 0, busy = false
+  let i = 0, busy = false, seen = true
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting }).observe(cq)
   cq.addEventListener('pointerenter', () => { busy = true })
   cq.addEventListener('pointerleave', () => { busy = false })
   cq.addEventListener('focusin', () => { busy = true })
   cq.addEventListener('focusout', () => { busy = false })
   setInterval(() => {
     // not while someone is playing with the blade, nor in a hidden tab
-    if (busy || document.hidden) return
+    if (busy || !seen || document.hidden) return
     slides[i].classList.remove('on')
     i = (i + 1) % slides.length
     slides[i].classList.add('on')
@@ -199,11 +206,11 @@ function pinSites() {
   let vh = 0
   const layout = () => {
     vh = window.innerHeight
-    const ok = !RM && vh >= 560
+    const ok = !RM && vh >= 680
     pin.classList.toggle('on', ok)
     stage.style.height = ok ? vh + 'px' : ''
     pin.style.height = ok ? vh + (n - 1) * vh * 0.62 + 'px' : ''
-    if (!ok) cards.forEach((c) => { c.style.transform = ''; c.style.visibility = '' })
+    if (!ok) cards.forEach((c) => { c.style.transform = '' })
     scroll()
   }
   const scroll = () => {
@@ -215,12 +222,18 @@ function pinSites() {
       const t = i ? 1 - Math.pow(1 - clamp01(p - (i - 1)), 3) : 1
       const dir = i % 2 ? -1 : 1
       const depth = Math.max(0, Math.min(3, p - i))
-      c.style.visibility = t > 0 ? '' : 'hidden'
       c.style.transform = `translate(${(dir * (1 - t) * w).toFixed(1)}px,${(-depth * 12).toFixed(1)}px) rotate(${(dir * (1 - t) * 7).toFixed(2)}deg) scale(${(1 - depth * 0.035).toFixed(3)})`
     })
   }
   window.addEventListener('scroll', scroll, { passive: true })
   window.addEventListener('resize', layout)
+  // keyboard: tabbing to a card that has not slid in yet scrolls to the moment it is in place
+  cards.forEach((c, i) => c.addEventListener('focusin', () => {
+    if (!pin.classList.contains('on')) return
+    const top = pin.getBoundingClientRect().top + window.scrollY + i * vh * 0.62
+    window.scrollTo({ top, behavior: 'instant' as ScrollBehavior })
+    scroll()
+  }))
   layout()
 }
 pinSites()
