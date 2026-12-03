@@ -10,7 +10,7 @@ import { Lines } from '@/lib/html'
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** A real screenshot from public/captures, in two widths (see scripts/capture.mjs). */
-export function Shot({ slug, alt, className, eager = false }: { slug: string; alt: string; className: string; eager?: boolean }) {
+export function Shot({ slug, alt, className, eager = false, priority = false }: { slug: string; alt: string; className: string; eager?: boolean; priority?: boolean }) {
   return (
     <img
       className={className}
@@ -20,18 +20,18 @@ export function Shot({ slug, alt, className, eager = false }: { slug: string; al
       width={1600}
       height={1040}
       alt={alt}
-      {...(eager ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })}
+      {...(priority ? { fetchPriority: 'high' as const } : { loading: eager ? ('eager' as const) : ('lazy' as const) })}
       decoding="async"
       draggable={false}
     />
   )
 }
 
-function Capture({ site, eager }: { site: LiveSite; eager: boolean }) {
+function Capture({ site, eager, priority = false }: { site: LiveSite; eager: boolean; priority?: boolean }) {
   const { t } = useLang()
   return (
     <div className="pg fin" style={{ '--pb': site.bg } as CSSProperties}>
-      <Shot slug={site.shot} alt={t('shotAlt') + site.name} className="shot" eager={eager} />
+      <Shot slug={site.shot} alt={t('shotAlt') + site.name} className="shot" eager={eager} priority={priority} />
     </div>
   )
 }
@@ -103,6 +103,8 @@ export function HeroCroquis({ sites }: { sites: LiveSite[] }) {
   const blade = useRef<HTMLDivElement>(null)
   const [index, setIndex] = useState(0)
   const busy = useRef(false)
+  /** moves the blade; set by the blade effect */
+  const sweep = useRef<(to: number) => void>(() => {})
 
   // the blade: eases towards the pointer, starts wide open and slides to the middle on load
   useEffect(() => {
@@ -113,6 +115,7 @@ export function HeroCroquis({ sites }: { sites: LiveSite[] }) {
     const loop = () => { raf = 0; x += (tx - x) * 0.14; if (Math.abs(tx - x) < 0.05) x = tx; paint(); if (x !== tx) raf = requestAnimationFrame(loop) }
     const go = (to: number) => { tx = Math.max(3, Math.min(97, to)); if (rm) { x = tx; paint() } else if (!raf) raf = requestAnimationFrame(loop) }
     const at = (e: PointerEvent) => { const r = v.getBoundingClientRect(); go(((e.clientX - r.left) / r.width) * 100) }
+    sweep.current = go
     paint()
     const intro = setTimeout(() => go(48), rm ? 0 : 900)
     const move = (e: PointerEvent) => { if (e.pointerType === 'mouse' || drag) at(e) }
@@ -140,11 +143,15 @@ export function HeroCroquis({ sites }: { sites: LiveSite[] }) {
   // the chosen sites take turns, each fading into the next; never while someone plays with the blade
   useEffect(() => {
     if (sites.length < 2 || reduced()) return
+    let later = 0, back = 0
     const id = setInterval(() => {
       if (busy.current || document.hidden) return
-      setIndex((i) => (i + 1) % sites.length)
+      // the blade closes over the sketch while the next site fades in, then opens again on its live page
+      sweep.current(97)
+      later = window.setTimeout(() => setIndex((i) => (i + 1) % sites.length), 450)
+      back = window.setTimeout(() => sweep.current(48), 1500)
     }, HERO_INTERVAL)
-    return () => clearInterval(id)
+    return () => { clearInterval(id); clearTimeout(later); clearTimeout(back) }
   }, [sites.length])
 
   const hold = (v: boolean) => () => { busy.current = v }
@@ -158,7 +165,7 @@ export function HeroCroquis({ sites }: { sites: LiveSite[] }) {
           {sites.map((s, i) => (
             <div className={`cq-s${i === index ? ' on' : ''}`} key={s.name} aria-hidden={i !== index}>
               <Sketch site={s} />
-              <Capture site={s} eager={i === 0} />
+              <Capture site={s} eager priority={i === 0} />
             </div>
           ))}
           <div
