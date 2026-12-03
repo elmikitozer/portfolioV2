@@ -1,9 +1,10 @@
 :root{
-  --bg:#FFFAF5; --bg2:#FFF0E6; --ink:#3A241E; --mute:#8C7065; --line:#F5DFD1;
-  --g1:#FFEDE0; --g2:#FFD9C4; --g3:#FFBBA3; --g4:#C4705A; --acc:#B9513B; --deep:#8A4636;
+  /* taste-skill deal: palette "Newsprint and brass" (paper-grey-brass), type "source-serif" (Source Serif 4 + Libre Franklin), radius soft */
+  --bg:#E8E8E3; --bg2:#DCDCD6; --ink:#181715; --mute:#63625C; --line:rgba(24,23,21,.14);
+  --g1:#DCDCD6; --g2:#DCDCD6; --g3:#C9C9C2; --g4:#63625C; --acc:#BFB21A; --deep:#181715;
   --paper:#FFFDF9; --pencil:#6B5148;
-  --font:"Geist","Helvetica Neue",Arial,sans-serif; --hand:"Caveat","Bradley Hand","Segoe Print",cursive;
-  --r:28px; color-scheme:light;
+  --font:"Libre Franklin","Helvetica Neue",Arial,sans-serif; --display:"Source Serif 4",Georgia,serif; --hand:"Caveat","Bradley Hand","Segoe Print",cursive;
+  --r:20px; color-scheme:light;
 }
 body{margin:0}
 *{box-sizing:border-box}
@@ -293,3 +294,30 @@ main:focus{outline:none}
 html{scroll-padding-top:72px}
 .pin.on .stage{padding-top:68px}
 .foot .mail{padding-block:6px}
+
+/* ── taste-skill deal: flat grounds, serif headings, brass for one detail ── */
+:focus-visible{outline-color:var(--ink)}
+.hdr{background:rgba(232,232,227,.86)}
+.hero h1,h2.t,.foot h2,.lede .big,.abt .say{font-family:var(--display);font-optical-sizing:auto}
+.hero h1{font-weight:500;letter-spacing:-.035em}
+h2.t,.foot h2{font-weight:500;letter-spacing:-.026em}
+.lede .big,.abt .say{letter-spacing:-.015em}
+.hero h1 .ln>span{background:none;color:var(--ink);-webkit-background-clip:border-box;background-clip:border-box;animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--d,0)*110ms + 150ms)}
+/* the hero's one brass detail: the full stop after the name */
+.hero h1 .dot{color:var(--acc)}
+.btn{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--acc);color:var(--ink)}
+.lang a[aria-current]{background:var(--ink);color:var(--bg)}
+.cq-w{box-shadow:0 40px 70px -44px rgba(24,23,21,.55),0 0 0 1px rgba(24,23,21,.1)}
+.cq-bar{background:var(--bg2);border-bottom-color:rgba(24,23,21,.08)}
+.cq-bar i{background:#B9B9B1}
+.stk{box-shadow:0 24px 60px -34px rgba(24,23,21,.5)}
+/* about: one flat panel, no glass and no glow */
+.abw::before{content:none}
+.abt{background:var(--bg2);border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* contact: the section flips to near-black, flat */
+.foot{background:var(--deep);color:var(--bg)}
+.foot::before{content:none}
+.foot .ic{background:transparent;border-color:rgba(232,232,227,.4);-webkit-backdrop-filter:none;backdrop-filter:none}
+.foot .ic:hover{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+.skip{background:var(--ink);color:var(--bg)}

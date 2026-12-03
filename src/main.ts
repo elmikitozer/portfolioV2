@@ -116,7 +116,7 @@ function header(): string {
 
 function hero(): string {
   const picks = HERO_ROTATION.map((n) => LIVE.find((s) => s.name === n)).filter((s): s is LiveSite => !!s)
-  return `<section class="wrap hero"><div class="top"><h1>${lines(['Mikaya', 'Yevou'])}</h1>${croquis(picks.length ? picks : LIVE.slice(0, 1))}</div>` +
+  return `<section class="wrap hero"><div class="top"><h1>${lines(['Mikaya', 'Yevou<span class="dot">.</span>'])}</h1>${croquis(picks.length ? picks : LIVE.slice(0, 1))}</div>` +
     `<div class="lede"><p class="big rv" style="--d:3">${t('heroBig')}</p>` +
     `<div class="rv" style="--d:4"><p class="small">${t('heroSmall')}</p>` +
     `<p class="cdi">${t('cdi')}</p>` +
