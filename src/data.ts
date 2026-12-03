@@ -170,7 +170,7 @@ export const HERO_ROTATION = ['Atelier Terre Libre', 'Maître Hugo Daquin', 'Bay
 export const HERO_INTERVAL = 7000
 
 export const WIP: WipProject[] = [
-  { name: 'Chérubins Productions', status: { fr: 'Bientôt en ligne', en: 'Coming soon' }, description: { fr: 'Production de cinéma indépendante.', en: 'Independent film production.' }, bg: '#0A0A0A', fg: '#E3120B', font: 'font-weight:700', shot: 'cherubins' },
+  { name: 'Chérubins Productions', status: { fr: 'Bientôt en ligne', en: 'Coming soon' }, description: { fr: 'Production de cinéma indépendante.', en: 'Independent film production.' }, bg: '#0A0A0A', fg: '#F0261E', font: 'font-weight:700', shot: 'cherubins' },
   { name: 'Natacha Goudchaux', status: { fr: 'Bientôt en ligne', en: 'Coming soon' }, description: { fr: 'Architecte d\'intérieur à Paris.', en: 'Interior architect in Paris.' }, bg: '#F5F1E8', fg: '#1A1814', font: SERIF, shot: 'natacha-goudchaux' },
   { name: 'Atelier Napoli', status: { fr: 'Prototype', en: 'Prototype' }, description: { fr: 'Commander au restaurant, de la table à la cuisine.', en: 'Restaurant ordering, from the table to the kitchen.' }, bg: '#1F3D2E', fg: '#F6E7C8', font: 'font-weight:600' },
   { name: 'Sully', status: { fr: 'Projet d\'école', en: 'School project' }, description: { fr: 'Un copilote pour se repérer dans l\'aéroport d\'Orly.', en: 'A copilot to find your way around Orly airport.' }, bg: '#14161A', fg: '#FFD21F', font: 'font-weight:700' },

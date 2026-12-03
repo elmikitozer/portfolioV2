@@ -36,7 +36,7 @@ export function Hero() {
         <div>
           <p className="mb-3.5 max-w-[44ch] text-[17px] leading-normal text-muted-foreground">{t('heroSmall')}</p>
           <p className="mb-6 max-w-[44ch] text-[17px] font-medium">{t('cdi')}</p>
-          <Button asChild>
+          <Button asChild className="h-11 px-5 text-[16px]">
             <a href={`mailto:${LINKS.email}`}>{t('contactMe')}</a>
           </Button>
         </div>

@@ -73,6 +73,15 @@
     -webkit-font-smoothing: antialiased;
   }
   main { overflow-x: clip; }
+
+  /* the parts of the page the browser draws itself, in the portfolio's own colours */
+  html { scrollbar-color: #cfc8bc transparent; accent-color: var(--brick); }
+  ::selection { background: #f3d3c9; color: var(--foreground); }
+  :focus-visible { outline: 2px solid var(--brick); outline-offset: 3px; }
+  input, textarea { caret-color: var(--brick); }
+  a { text-underline-offset: 0.18em; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, dd, li { text-wrap: pretty; }
 }
 
 /* page width and gutters, used by every section */
@@ -87,7 +96,7 @@
 @utility text-hero {
   font-size: clamp(56px, 11vw, 168px);
   line-height: 0.9;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.04em;
 }
 @utility text-section {
   font-size: clamp(32px, 4.6vw, 60px);

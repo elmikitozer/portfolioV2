@@ -11,7 +11,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-[var(--z-sticky)] border-b border-transparent bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
       <div className="wrap flex h-16 items-center justify-between gap-4 text-[15px]">
-        <a href="#top" className="flex items-center gap-2.5 font-semibold tracking-[-0.01em]">
+        <a href="#top" className="-m-1 flex min-h-11 items-center gap-2.5 rounded-[14px] p-1 font-semibold tracking-[-0.01em]">
           <i aria-hidden="true" className="grid size-9 place-items-center rounded-[11px] bg-foreground text-[13px] not-italic tracking-[-0.04em] text-background">MY</i>
           <span className="hidden sm:inline">Mikaya Yevou</span>
         </a>

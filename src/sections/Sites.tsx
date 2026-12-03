@@ -60,44 +60,45 @@ export function Sites() {
         </div>
       </div>
 
-      <div className="wrap mt-2 grid grid-cols-2 items-center gap-3 md:-mt-4 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-5">
+      {/* the card keeps one size whatever the site, so the arrows on its sides never move */}
+      <div className="wrap mt-2 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1 sm:gap-4 md:-mt-4">
         <TooltipGroup>
           <Tooltip content={t('ringPrev')}>
-            <Button variant="tertiary" size="icon" aria-label={t('ringPrev')} onClick={() => ring.current?.prev()} className="row-start-2 w-full md:row-start-1 md:w-9">
-              <ArrowLeft size={16} aria-hidden="true" />
+            <Button variant="tertiary" size="icon" aria-label={t('ringPrev')} onClick={() => ring.current?.prev()} className="size-11">
+              <ArrowLeft size={18} aria-hidden="true" />
             </Button>
           </Tooltip>
           <article
             style={{ '--t': site.bg, '--f': site.fg } as CSSProperties}
-            className="col-span-2 flex min-h-[150px] flex-col items-start justify-between gap-x-10 gap-y-4 rounded-[28px] bg-(--t) px-[clamp(22px,3.4vw,44px)] py-[clamp(20px,3vw,36px)] text-(--f) shadow-[0_24px_60px_-30px_rgba(15,23,42,.55)] transition-[background-color,color] duration-500 md:col-span-1 md:flex-row md:items-center"
+            className="flex h-[276px] flex-col justify-between gap-4 overflow-hidden rounded-[28px] bg-(--t) px-[clamp(18px,3.4vw,44px)] py-[clamp(20px,2.6vw,32px)] text-(--f) shadow-[0_24px_60px_-30px_rgba(15,23,42,.55)] transition-[background-color,color] duration-500 sm:h-[212px] lg:h-[164px] lg:flex-row lg:items-center lg:gap-8"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={site.name}
-                className="flex min-w-0 flex-col items-start gap-x-10 gap-y-3 lg:flex-row lg:items-center"
+                className="flex min-w-0 flex-1 flex-col gap-3 lg:flex-row lg:items-center lg:gap-8"
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4, transition: spring.moderate.exit }}
                 transition={spring.slow}
               >
-                <h3 className="min-h-[1em] min-w-0 text-[clamp(26px,3.2vw,44px)] leading-none font-medium tracking-[-0.035em] [&_.lgw.ld]:text-[clamp(36px,3.4vw,48px)] [&_.logo-img]:max-w-[280px]">
+                <h3 className="flex h-[52px] w-full flex-none items-center text-[clamp(26px,3vw,40px)] leading-none font-medium tracking-[-0.035em] lg:h-[76px] lg:w-[clamp(190px,24vw,300px)] [&_.lgw.ld]:text-[26px] lg:[&_.lgw.ld]:text-[37px] [&_.logo-img]:max-h-full [&_.logo-img]:object-contain [&_.logo-img]:object-left">
                   <Logo name={site.name} />
                 </h3>
-                <p className="max-w-[34ch] text-[16px] opacity-80 md:text-[17px]">{tr(site.description)}</p>
+                <p className="max-w-[44ch] text-[15px] leading-snug sm:text-[16px] lg:text-[17px]">{tr(site.description)}</p>
               </motion.div>
             </AnimatePresence>
             <a
               href={site.url}
               target="_blank"
               rel="noopener"
-              className="inline-flex h-10 flex-none items-center gap-1.5 rounded-full border border-current px-4.5 text-[15px] whitespace-nowrap transition-colors duration-150 hover:bg-(--f) hover:text-(--t)"
+              className="inline-flex h-11 flex-none items-center gap-1.5 self-start rounded-full border border-current px-5 text-[15px] whitespace-nowrap transition-colors duration-150 hover:bg-(--f) hover:text-(--t) lg:self-center"
             >
               {t('visit')}<ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </article>
           <Tooltip content={t('ringNext')}>
-            <Button variant="tertiary" size="icon" aria-label={t('ringNext')} onClick={() => ring.current?.next()} className="row-start-2 w-full md:row-start-1 md:w-9">
-              <ArrowRight size={16} aria-hidden="true" />
+            <Button variant="tertiary" size="icon" aria-label={t('ringNext')} onClick={() => ring.current?.next()} className="size-11">
+              <ArrowRight size={18} aria-hidden="true" />
             </Button>
           </Tooltip>
         </TooltipGroup>

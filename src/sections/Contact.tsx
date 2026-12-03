@@ -23,7 +23,7 @@ export function Contact() {
   return (
     <footer id="contact" className="relative overflow-hidden bg-foreground text-background">
       <div className="wrap py-[clamp(72px,10vw,150px)] text-center">
-        <h2 className="text-[clamp(44px,9vw,136px)] leading-[.92] font-semibold tracking-[-0.05em]">
+        <h2 className="text-[clamp(44px,9vw,136px)] leading-[.92] font-semibold tracking-[-0.04em]">
           {first}<br /><span className="font-hand font-bold tracking-normal text-[#e8836b]">{second}</span>
         </h2>
         <p className="mt-6 text-[clamp(18px,2vw,24px)] opacity-80">{t('footSub')}</p>

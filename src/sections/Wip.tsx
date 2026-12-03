@@ -51,7 +51,7 @@ function Info({ p }: { p: WipProject }) {
   return (
     <div className="mt-auto grid gap-y-1">
       <h3 className="min-w-0 text-[clamp(18px,1.5vw,21px)] leading-tight font-medium tracking-[-0.02em] [&_.logo-img]:h-[1.15em] [&_.logo-img]:w-auto"><Logo name={p.name} /></h3>
-      <p className="text-[15px] leading-snug opacity-80">{tr(p.description)}</p>
+      <p className="text-[15px] leading-snug">{tr(p.description)}</p>
     </div>
   )
 }
@@ -77,9 +77,9 @@ function Big({ p }: { p: WipProject }) {
 function Small({ p }: { p: WipProject }) {
   return (
     <article className="relative flex flex-col gap-4 overflow-hidden rounded-3xl bg-(--t) p-4 text-(--f) md:col-span-4 lg:col-span-2" style={colours(p)}>
-      <div className="relative h-[120px] overflow-hidden rounded-xl lg:h-auto">
+      <div className="relative h-[120px] overflow-hidden rounded-xl lg:h-auto lg:flex-1">
         <Status p={p} />
-        <span className="win h-full scale-[1.08] blur-[9px] saturate-[1.15] lg:h-auto" style={colours(p)}>
+        <span className="win h-full scale-[1.08] blur-[9px] saturate-[1.15]" style={colours(p)}>
           <span className="bar"><i /><i /><i /></span>
           <span className="mark" style={css(p.font)}>{p.name}</span>
           <span className="lines"><b /><b /><b /></span>
@@ -112,7 +112,7 @@ export function Wip() {
   const rest = WIP.filter((p) => !p.shot)
 
   return (
-    <section id="encours" className="wrap scroll-mt-16 py-[clamp(48px,7vw,104px)]">
+    <section id="encours" className="wrap scroll-mt-16 pt-[clamp(32px,4vw,56px)] pb-[clamp(32px,4vw,56px)]">
       <h2 className="text-section mb-[clamp(20px,2.6vw,34px)] font-medium">{t('wipTitle')}</h2>
       {/* one row on large screens: the two captures take a quarter each, the three others a sixth */}
       <div ref={grid} className={cn('grid gap-3 md:grid-cols-12', 'reveal-scroll')}>
