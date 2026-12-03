@@ -16,12 +16,12 @@ export function Hero() {
 
   return (
     <section className="wrap pt-[clamp(28px,5vw,64px)] pb-[clamp(40px,6vw,88px)]">
-      <div className="grid items-center gap-x-10 gap-y-8 md:grid-cols-2">
-        <HeroName className="text-hero font-semibold" lines={['Mikaya', 'Yevou']} />
+      <div className="grid items-end gap-x-12 gap-y-8 md:grid-cols-2">
+        <HeroName className="text-hero font-semibold md:mb-[2.4rem]" lines={['Mikaya', 'Yevou']} indents={[0.057, 0]} />
         <HeroCroquis sites={picks.length ? picks : LIVE.slice(0, 1)} />
       </div>
 
-      <div className="mt-[clamp(32px,4.5vw,64px)] grid items-end gap-x-12 gap-y-6 md:grid-cols-2">
+      <div className="mt-[clamp(28px,3.5vw,48px)] grid items-start gap-x-12 gap-y-6 md:grid-cols-2">
         <p className="text-lede max-w-[24ch]">
           {after !== undefined ? (
             <>

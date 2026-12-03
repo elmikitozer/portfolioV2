@@ -9,7 +9,11 @@ import { useGSAP } from '@gsap/react'
 
 gsap.registerPlugin(SplitText, useGSAP)
 
-export function HeroName({ lines, className }: { lines: string[]; className?: string }) {
+/**
+ * `indents` pulls a line left by its first letter's side bearing, in em, so the ink of every line
+ * starts on the page edge: Inter's M carries about 0.057em of space before its stem, the Y none.
+ */
+export function HeroName({ lines, indents = [], className }: { lines: string[]; indents?: number[]; className?: string }) {
   const ref = useRef<HTMLHeadingElement>(null)
   useGSAP(() => {
     const el = ref.current!
@@ -38,7 +42,9 @@ export function HeroName({ lines, className }: { lines: string[]; className?: st
 
   return (
     <h1 ref={ref} className={className} data-hero-name>
-      {lines.map((l) => <span key={l} data-line className="block pb-[0.06em]">{l}</span>)}
+      {lines.map((l, i) => (
+        <span key={l} data-line className="block pb-[0.06em]" style={indents[i] ? { marginLeft: `${-indents[i]}em` } : undefined}>{l}</span>
+      ))}
     </h1>
   )
 }
