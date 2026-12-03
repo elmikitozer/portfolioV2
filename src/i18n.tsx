@@ -1,6 +1,8 @@
-// French and English. The page is French by default; ?lang=en (or ?lang=fr) switches it and the
+// French and English. The page is French by default; ?lang=en (or ?lang=fr) picks one and the
 // choice is remembered for the next visit. A first visit from a browser that is not set to French
-// gets English.
+// gets English. The FR/EN switch in the header changes it in place, without a reload.
+
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 
 export type Lang = 'fr' | 'en'
 /** A piece of copy in both languages. */
@@ -18,9 +20,6 @@ function pick(): Lang {
   try { const saved = localStorage.getItem(KEY); if (isLang(saved)) return saved } catch { /* private mode */ }
   return (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en'
 }
-
-export const lang: Lang = pick()
-export const tr = (t: Text): string => t[lang]
 
 /** Interface copy. Project texts live with the projects in data.ts. */
 const UI = {
@@ -83,13 +82,51 @@ const UI = {
   tlNote: { fr: 'leur vraie photo,<br>pas une banque d\'images ↑', en: 'their real photo,<br>not a stock image ↑' },
 } satisfies Record<string, Text>
 
-export const t = (k: keyof typeof UI): string => UI[k][lang]
+type Key = keyof typeof UI
 
-/** Sets the language of the document itself: lang attribute, title and descriptions. */
-export function applyDocument() {
-  document.documentElement.lang = lang
-  document.title = t('title')
-  const set = (sel: string, v: string) => document.querySelector(sel)?.setAttribute('content', v)
-  set('meta[name="description"]', t('metaDesc'))
-  set('meta[property="og:title"]', t('title'))
+interface LangValue {
+  lang: Lang
+  setLang: (l: Lang) => void
+  /** interface copy */
+  t: (k: Key) => string
+  /** a project text from data.ts */
+  tr: (x: Text) => string
+}
+
+const LangContext = createContext<LangValue | null>(null)
+
+export function LangProvider({ children }: { children: ReactNode }) {
+  const [lang, setLangState] = useState<Lang>(pick)
+
+  const setLang = useCallback((l: Lang) => {
+    setLangState(l)
+    try { localStorage.setItem(KEY, l) } catch { /* private mode */ }
+    const url = new URL(location.href)
+    url.searchParams.set('lang', l)
+    history.replaceState(null, '', url)
+  }, [])
+
+  // the document itself: lang attribute, title and descriptions
+  useEffect(() => {
+    document.documentElement.lang = lang
+    document.title = UI.title[lang]
+    const set = (sel: string, v: string) => document.querySelector(sel)?.setAttribute('content', v)
+    set('meta[name="description"]', UI.metaDesc[lang])
+    set('meta[property="og:title"]', UI.title[lang])
+  }, [lang])
+
+  const value = useMemo<LangValue>(() => ({
+    lang,
+    setLang,
+    t: (k) => UI[k][lang],
+    tr: (x) => x[lang],
+  }), [lang, setLang])
+
+  return <LangContext.Provider value={value}>{children}</LangContext.Provider>
+}
+
+export function useLang(): LangValue {
+  const v = useContext(LangContext)
+  if (!v) throw new Error('useLang outside LangProvider')
+  return v
 }
