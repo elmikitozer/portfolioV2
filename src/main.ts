@@ -1,6 +1,5 @@
 import './style.css'
-import { logo } from './logos'
-import { LIVE, WIP, LINKS, HERO_ROTATION, HERO_INTERVAL, type LiveSite, type WipProject } from './data'
+import { LIVE, LINKS, HERO_ROTATION, HERO_INTERVAL, type LiveSite } from './data'
 import { lang, t, tr, applyDocument } from './i18n'
 
 applyDocument()
@@ -94,9 +93,6 @@ function bindCroquis(cq: HTMLElement, intro: boolean) {
 
 /* ── sections ── */
 
-const blurWin = (p: WipProject) =>
-  p.shot ? shot(p.shot, '', 'win') :
-  `<span class="win" style="--t:${p.bg};--f:${p.fg}"><span class="bar"><i></i><i></i><i></i></span><span class="mark" style="${p.font}">${p.name}</span><span class="lines"><b></b><b></b><b></b></span></span>`
 
 // FR/EN switch: plain links, so it also works without JavaScript and an English link can be shared.
 const langSwitch = () =>
@@ -124,11 +120,9 @@ function sites(): string {
   return `<section class="sec" id="sites"><div class="wrap"><h2 class="t">${t('sitesTitle')}</h2></div><div class="ring-host"></div></section>`
 }
 
+// "En cours" is drawn by React too. Three versions are being tried (src/islands/wip): ?v=bento (default), ?v=table, ?v=dossiers.
 function enCours(): string {
-  const slices = WIP.map((p, i) =>
-    `<button class="ap blur${i ? '' : ' on'}" style="--t:${p.bg};--f:${p.fg}" aria-expanded="${!i}">${blurWin(p)}<span class="tag">${tr(p.status)}</span>` +
-    `<span class="vn">${logo(p.name)}</span><span class="inf"><span class="wn" style="display:block">${logo(p.name)}</span><span class="wd2" style="display:block">${tr(p.description)}</span></span></button>`).join('')
-  return `<section class="sec" id="encours"><div class="wrap"><div class="wip-h"><h2 class="t rv">${t('wipTitle')}</h2></div><div class="acc rv">${slices}</div></div></section>`
+  return `<section class="sec" id="encours"><div class="wrap"><div class="wip-h"><h2 class="t rv">${t('wipTitle')}</h2></div><div class="wip-host"></div></div></section>`
 }
 
 function aPropos(): string {
@@ -188,14 +182,9 @@ rotateHero(heroCq)
 const ringHost = app.querySelector<HTMLElement>('.ring-host')!
 import('./islands/SitesRing').then((m) => m.mountSitesRing(ringHost))
 
-// en cours: the slice you point at, tap or focus opens
-const slices = [...app.querySelectorAll<HTMLElement>('.ap')]
-const open = (a: HTMLElement) => slices.forEach((x) => { x.classList.toggle('on', x === a); x.setAttribute('aria-expanded', String(x === a)) })
-slices.forEach((a) => {
-  a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') open(a) })
-  a.addEventListener('click', () => open(a))
-  a.addEventListener('focus', () => open(a))
-})
+// en cours: the version asked for in the address, loaded on its own
+const wipHost = app.querySelector<HTMLElement>('.wip-host')!
+import('./islands/wip/mount').then((m) => m.mountWip(wipHost, new URLSearchParams(location.search).get('v')))
 
 // floating contact button: shows once past the hero, hides over the contact block
 const fab = document.querySelector<HTMLAnchorElement>('.fab')!
