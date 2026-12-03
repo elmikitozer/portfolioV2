@@ -183,3 +183,10 @@ export const LINKS = {
   linkedin: 'https://linkedin.com/in/mikaya-yevou',
   malt: 'https://www.malt.fr/profile/mikayayevou',
 }
+
+/**
+ * Order of the sites in the "Sites en ligne" ring (chosen by Mike). The ring closes on itself, so the last
+ * site also touches the first: PV Studio, LD Productions and Gil Anselmi look alike and never sit side by side,
+ * and Dix-huit zéro cinq is third from last.
+ */
+export const RING_ORDER = ['Maître Hugo Daquin', 'Gil Anselmi', 'Baylinc', 'PV Studio', 'Dix-huit zéro cinq', 'Atelier Terre Libre', 'LD Productions']

@@ -5,13 +5,15 @@
 import { useRef, useState, type CSSProperties } from 'react'
 import { createRoot } from 'react-dom/client'
 import CircularCarousel, { type CircularCarouselHandle } from '../components/react-bits/CircularCarousel/CircularCarousel'
-import { LIVE } from '../data'
+import { LIVE, RING_ORDER, type LiveSite } from '../data'
 import { t, tr } from '../i18n'
 import { logo } from '../logos'
 
 // Sharp on large screens, light on phones: both widths come from scripts/capture.mjs.
 const big = window.innerWidth * (window.devicePixelRatio || 1) > 1400
-const ITEMS = LIVE.map((s) => ({ src: `/captures/${s.shot}${big ? '' : '-800'}.webp`, alt: t('shotAlt') + s.name, title: s.name }))
+// Sites in the order Mike chose, then any site not listed there yet.
+const SITES = [...RING_ORDER.map((n) => LIVE.find((s) => s.name === n)).filter((s): s is LiveSite => !!s), ...LIVE.filter((s) => !RING_ORDER.includes(s.name))]
+const ITEMS = SITES.map((s) => ({ src: `/captures/${s.shot}${big ? '' : '-800'}.webp`, alt: t('shotAlt') + s.name, title: s.name }))
 
 const Arrow = ({ back }: { back?: boolean }) => (
   <svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -22,7 +24,7 @@ const Arrow = ({ back }: { back?: boolean }) => (
 function SitesRing() {
   const [active, setActive] = useState(0)
   const ring = useRef<CircularCarouselHandle>(null)
-  const site = LIVE[active]
+  const site = SITES[active]
   return (
     <>
       <div className="ring">
