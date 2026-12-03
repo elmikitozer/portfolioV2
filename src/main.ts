@@ -109,14 +109,14 @@ const langSwitch = () =>
   '</div>'
 
 function header(): string {
-  return `<header class="wrap hdr"><a class="me" href="#top"><i aria-hidden="true">MY</i>Mikaya Yevou</a>` +
+  return `<header class="hdr"><div class="wrap hdr-in"><a class="me" href="#top"><i aria-hidden="true">MY</i>Mikaya Yevou</a>` +
     `<nav><a href="#sites">${t('navSites')}</a><a href="#encours">${t('navWip')}</a><a href="#apropos">${t('navAbout')}</a><a href="#contact">${t('navContact')}</a></nav>` +
-    `<div class="rt"><div class="avail"><span>${t('avail')}</span></div>${langSwitch()}</div></header>`
+    `<div class="rt"><div class="avail"><span>${t('avail')}</span></div>${langSwitch()}<a class="btn sm" href="mailto:${LINKS.email}">${t('contactMe')}</a></div></div></header>`
 }
 
 function hero(): string {
   const picks = HERO_ROTATION.map((n) => LIVE.find((s) => s.name === n)).filter((s): s is LiveSite => !!s)
-  return `<section class="wrap hero"><div class="top"><h1>${lines(['Mikaya', 'Yevou'])}</h1>${croquis(picks.length ? picks : LIVE.slice(0, 1))}</div>` +
+  return `<section class="wrap hero"><div class="top"><h1>${lines(['Mikaya', 'Yevou<span class="dot">.</span>'])}</h1>${croquis(picks.length ? picks : LIVE.slice(0, 1))}</div>` +
     `<div class="lede"><p class="big rv" style="--d:3">${t('heroBig')}</p>` +
     `<div class="rv" style="--d:4"><p class="small">${t('heroSmall')}</p>` +
     `<p class="cdi">${t('cdi')}</p>` +
@@ -134,14 +134,14 @@ function enCours(): string {
   const slices = WIP.map((p, i) =>
     `<button class="ap blur${i ? '' : ' on'}" style="--t:${p.bg};--f:${p.fg}" aria-expanded="${!i}">${blurWin(p)}<span class="tag">${tr(p.status)}</span>` +
     `<span class="vn">${logo(p.name)}</span><span class="inf"><span class="wn" style="display:block">${logo(p.name)}</span><span class="wd2" style="display:block">${tr(p.description)}</span></span></button>`).join('')
-  return `<section class="sec" id="encours"><div class="wrap"><div class="wip-h"><h2 class="t rv">${t('wipTitle')}</h2></div><div class="acc rv">${slices}</div></div></section>`
+  return `<section class="sec" id="encours"><div class="wrap"><div class="wip-h"><h2 class="t">${t('wipTitle')}</h2></div><div class="acc">${slices}</div></div></section>`
 }
 
 function aPropos(): string {
-  return `<section class="sec" id="apropos"><div class="wrap"><h2 class="t rv">${t('aboutTitle')}</h2><div class="abw"><div class="abt">` +
-    `<div class="rv"><p class="say">${t('aboutSay')}</p>` +
+  return `<section class="sec" id="apropos"><div class="wrap"><h2 class="t">${t('aboutTitle')}</h2><div class="abw"><div class="abt">` +
+    `<div><p class="say">${t('aboutSay')}</p>` +
     `<p class="more">${t('aboutMore')}</p></div>` +
-    `<ul class="rv" style="--d:1"><li><b>${t('xpLabel')}</b><span>${t('xp')}</span></li>` +
+    `<ul><li><b>${t('xpLabel')}</b><span>${t('xp')}</span></li>` +
     `<li><b>${t('eduLabel')}</b><span>${t('edu')}</span></li>` +
     `<li><b>${t('toolsLabel')}</b><span>${t('tools')}</span></li>` +
     `<li><b>${t('langsLabel')}</b><span>${t('langs')}</span></li></ul></div></div></div></section>`
@@ -153,10 +153,10 @@ function contact(): string {
     `<a class="mail" href="mailto:${LINKS.email}">${LINKS.email}</a><div class="acts">` +
     `<a class="ic" href="${LINKS.github}" target="_blank" rel="noopener" aria-label="GitHub">${GH_ICON(26)}</a>` +
     `<a class="ic" href="${LINKS.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn"><b>in</b></a>` +
-    `<a class="ic" href="${LINKS.malt}" target="_blank" rel="noopener" aria-label="Malt"><b class="ml">malt</b></a></div></div></footer>`
+    `<a class="ic" href="${LINKS.malt}" target="_blank" rel="noopener" aria-label="Malt"><b class="ml">malt</b></a></div><p class="legal">© ${new Date().getFullYear()} ${t('legal')}</p></div></footer>`
 }
 
-app.innerHTML = `${header()}<main id="top">${hero()}${sites()}${enCours()}${aPropos()}${contact()}</main>`
+app.innerHTML = `<a class="skip" href="#top">${t('skip')}</a>${header()}<main id="top" tabindex="-1">${hero()}${sites()}${enCours()}${aPropos()}${contact()}</main>`
 
 /* ── behaviour ── */
 
@@ -216,7 +216,7 @@ function pinSites() {
       const dir = i % 2 ? -1 : 1
       const depth = Math.max(0, Math.min(3, p - i))
       c.style.visibility = t > 0 ? '' : 'hidden'
-      c.style.transform = `translate(${(dir * (1 - t) * w).toFixed(1)}px,${(-depth * 12).toFixed(1)}px) rotate(${(dir * (1 - t) * 7).toFixed(2)}deg) scale(${(1 - depth * 0.035).toFixed(3)})`
+      c.style.transform = `translate(${(dir * (1 - t) * w).toFixed(1)}px,${(-depth * 12).toFixed(1)}px) scale(${(1 - depth * 0.035).toFixed(3)})`
     })
   }
   window.addEventListener('scroll', scroll, { passive: true })
@@ -234,11 +234,8 @@ slices.forEach((a) => {
   a.addEventListener('focus', () => open(a))
 })
 
-// floating contact button: shows once past the hero, hides over the contact block
-const fab = document.querySelector<HTMLAnchorElement>('.fab')!
-fab.textContent = t('contactMe')
-fab.href = `mailto:${LINKS.email}`
-const foot = app.querySelector<HTMLElement>('.foot')!
-const fabState = () => fab.classList.toggle('on', window.scrollY > 500 && foot.getBoundingClientRect().top > window.innerHeight * 0.75)
-window.addEventListener('scroll', fabState, { passive: true })
-fabState()
+// the sticky header draws its bottom line once the page has moved
+const hdr = app.querySelector<HTMLElement>('.hdr')!
+const hdrState = () => hdr.classList.toggle('sc', window.scrollY > 8)
+window.addEventListener('scroll', hdrState, { passive: true })
+hdrState()
