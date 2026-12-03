@@ -61,16 +61,16 @@ export function Sites() {
       </div>
 
       {/* the card keeps one size whatever the site, so the arrows on its sides never move */}
-      <div className="wrap mt-2 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1 sm:gap-4 md:-mt-4">
+      <div className="wrap mt-2 grid items-center gap-4 sm:grid-cols-[auto_minmax(0,1fr)_auto] md:-mt-4">
         <TooltipGroup>
           <Tooltip content={t('ringPrev')}>
-            <Button variant="tertiary" size="icon" aria-label={t('ringPrev')} onClick={() => ring.current?.prev()} className="size-11">
+            <Button variant="tertiary" size="icon" aria-label={t('ringPrev')} onClick={() => ring.current?.prev()} className="hidden size-11 sm:inline-flex">
               <ArrowLeft size={18} aria-hidden="true" />
             </Button>
           </Tooltip>
           <article
             style={{ '--t': site.bg, '--f': site.fg } as CSSProperties}
-            className="flex h-[276px] flex-col justify-between gap-4 overflow-hidden rounded-[28px] bg-(--t) px-[clamp(18px,3.4vw,44px)] py-[clamp(20px,2.6vw,32px)] text-(--f) shadow-[0_24px_60px_-30px_rgba(15,23,42,.55)] transition-[background-color,color] duration-500 sm:h-[212px] lg:h-[164px] lg:flex-row lg:items-center lg:gap-8"
+            className="flex h-[236px] flex-col justify-between gap-4 overflow-hidden rounded-[28px] bg-(--t) px-[clamp(18px,3.4vw,44px)] py-[clamp(20px,2.6vw,32px)] text-(--f) shadow-[0_24px_60px_-30px_rgba(15,23,42,.55)] transition-[background-color,color] duration-500 sm:h-[212px] lg:h-[164px] lg:flex-row lg:items-center lg:gap-8"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
@@ -97,7 +97,7 @@ export function Sites() {
             </a>
           </article>
           <Tooltip content={t('ringNext')}>
-            <Button variant="tertiary" size="icon" aria-label={t('ringNext')} onClick={() => ring.current?.next()} className="size-11">
+            <Button variant="tertiary" size="icon" aria-label={t('ringNext')} onClick={() => ring.current?.next()} className="hidden size-11 sm:inline-flex">
               <ArrowRight size={18} aria-hidden="true" />
             </Button>
           </Tooltip>
