@@ -8,7 +8,6 @@ applyDocument()
 document.documentElement.classList.add('js')
 const RM = matchMedia('(prefers-reduced-motion:reduce)').matches
 const app = document.getElementById('app')!
-const clamp01 = (x: number) => Math.max(0, Math.min(1, x))
 
 const GH_ICON = (s: number) =>
   `<svg width="${s}" height="${s}" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>`
@@ -71,9 +70,6 @@ function croquis(list: LiveSite[]): string {
     `<p class="cq-c"><span>${t('sketch')}</span><span>${t('live')}</span></p></div>`
 }
 
-// Site cards: the finished page only, in the same browser window.
-const pageShot = (site: LiveSite) =>
-  `<div class="cq st"><div class="cq-w">${bar(site.domain)}<div class="cq-v">${capture(site, false)}</div></div></div>`
 
 // A blade of glass follows the pointer and wipes from the sketch to the finished site.
 function bindCroquis(cq: HTMLElement, intro: boolean) {
@@ -123,11 +119,9 @@ function hero(): string {
     `<a class="btn" href="mailto:${LINKS.email}">${t('contactMe')}</a></div></div></section>`
 }
 
+// The ring itself is drawn by React (src/islands/SitesRing.tsx), loaded on its own so the rest of the page does not wait for it.
 function sites(): string {
-  const cards = LIVE.map((s) =>
-    `<article class="stk" style="--t:${s.bg};--f:${s.fg}"><div><h3>${logo(s.name)}</h3><p>${tr(s.description)}</p>` +
-    `<a class="go" href="${s.url}" target="_blank" rel="noopener">${t('visit')}</a></div>${pageShot(s)}</article>`).join('')
-  return `<section id="sites"><div class="pin"><div class="stage"><div class="wrap"><h2 class="t">${t('sitesTitle')}</h2><div class="cards">${cards}</div></div></div></div></section>`
+  return `<section class="sec" id="sites"><div class="wrap"><h2 class="t">${t('sitesTitle')}</h2></div><div class="ring-host"></div></section>`
 }
 
 function enCours(): string {
@@ -190,40 +184,9 @@ function rotateHero(cq: HTMLElement) {
 }
 rotateHero(heroCq)
 
-// sites: the section pins and the cards come in from the left, then the right, and so on
-function pinSites() {
-  const pin = app.querySelector<HTMLElement>('.pin')!
-  const stage = pin.querySelector<HTMLElement>('.stage')!
-  const cards = [...pin.querySelectorAll<HTMLElement>('.stk')]
-  const n = cards.length
-  let vh = 0
-  const layout = () => {
-    vh = window.innerHeight
-    const ok = !RM && vh >= 560
-    pin.classList.toggle('on', ok)
-    stage.style.height = ok ? vh + 'px' : ''
-    pin.style.height = ok ? vh + (n - 1) * vh * 0.62 + 'px' : ''
-    if (!ok) cards.forEach((c) => { c.style.transform = ''; c.style.visibility = '' })
-    scroll()
-  }
-  const scroll = () => {
-    if (!pin.classList.contains('on')) return
-    const r = pin.getBoundingClientRect()
-    const p = clamp01(-r.top / (r.height - vh)) * (n - 1)
-    const w = window.innerWidth
-    cards.forEach((c, i) => {
-      const t = i ? 1 - Math.pow(1 - clamp01(p - (i - 1)), 3) : 1
-      const dir = i % 2 ? -1 : 1
-      const depth = Math.max(0, Math.min(3, p - i))
-      c.style.visibility = t > 0 ? '' : 'hidden'
-      c.style.transform = `translate(${(dir * (1 - t) * w).toFixed(1)}px,${(-depth * 12).toFixed(1)}px) rotate(${(dir * (1 - t) * 7).toFixed(2)}deg) scale(${(1 - depth * 0.035).toFixed(3)})`
-    })
-  }
-  window.addEventListener('scroll', scroll, { passive: true })
-  window.addEventListener('resize', layout)
-  layout()
-}
-pinSites()
+// sites: the React island is fetched only once the page is up
+const ringHost = app.querySelector<HTMLElement>('.ring-host')!
+import('./islands/SitesRing').then((m) => m.mountSitesRing(ringHost))
 
 // en cours: the slice you point at, tap or focus opens
 const slices = [...app.querySelectorAll<HTMLElement>('.ap')]
