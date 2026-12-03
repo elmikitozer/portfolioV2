@@ -55,6 +55,7 @@ const UI = {
   ringOf: { fr: 'sur', en: 'of' },
   ringPrev: { fr: 'Site précédent', en: 'Previous site' },
   ringNext: { fr: 'Site suivant', en: 'Next site' },
+  close: { fr: 'Fermer', en: 'Close' },
   wipTitle: { fr: 'En cours', en: 'In progress' },
   aboutTitle: { fr: 'À propos', en: 'About' },
   aboutSay: {

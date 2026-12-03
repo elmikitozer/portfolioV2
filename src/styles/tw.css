@@ -1,0 +1,16 @@
+/* Tailwind, only for the React islands and the library components they use.
+   No reset (preflight): the rest of the page keeps its own style.css. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../components";
+@source "../islands";
+
+/* the page is light only: "dark:" classes from the libraries apply under a .dark parent, never from the system setting */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* colours the shadcn-style components look for */
+@theme {
+  --color-background: #FFFDF9;
+  --color-foreground: #3A241E;
+  --color-border: #F5DFD1;
+}
