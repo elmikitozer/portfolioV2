@@ -110,9 +110,6 @@ img.win{object-fit:cover;object-position:top}
 .foot .ic:hover{transform:translateY(-4px);background:#FFFaf4;color:var(--deep)}
 .foot .ic b{font:700 26px/1 Arial,sans-serif;letter-spacing:-.04em}
 .foot .ic b.ml{font-size:17px;letter-spacing:-.02em}
-.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:55;padding:13px 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;font-size:15px;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .4s,transform .4s,background .3s}
-.fab.on{opacity:1;transform:none;pointer-events:auto}
-.fab:hover{background:var(--acc)}
 @keyframes d2{to{transform:translate(-22%,-16%) scale(.9)}}
 .cq{min-width:0}
 
@@ -215,10 +212,6 @@ img.win{object-fit:cover;object-position:top}
 
 @media (max-width:780px){
   .hdr nav{display:none}
-  .hdr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
-  .hdr .rt{display:contents}
-  .hdr .lang{grid-column:2;grid-row:1}
-  .hdr .avail{grid-column:1/-1;grid-row:2}
   .hero .top,.lede,.stk,.abt{grid-template-columns:minmax(0,1fr)}
   .stk>div:first-child>p{font-size:16px}
   .acc{flex-direction:column;height:auto}
@@ -255,3 +248,48 @@ img.win{object-fit:cover;object-position:top}
 /* site cards: the finished page alone, nothing to drag */
 .cq.st{--x:0}
 .cq.st .cq-v{cursor:auto;touch-action:auto}
+
+/* ── taste-skill pass ── */
+/* skip link: the first stop for the keyboard */
+.skip{position:fixed;left:16px;top:-80px;z-index:80;padding:12px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;transition:top .2s}
+.skip:focus{top:12px}
+main:focus{outline:none}
+/* the header stays at the top and carries the one contact button (replaces the floating pill) */
+.hdr{position:sticky;top:0;z-index:60;display:block;padding:0;background:rgba(255,250,245,.72);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid transparent;transition:border-color .3s}
+.hdr.sc{border-bottom-color:var(--line)}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:12px;font-size:15px}
+.hdr .me{min-height:44px}
+.hdr nav{gap:6px}
+.hdr nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;background:linear-gradient(currentColor,currentColor) 10px calc(100% - 10px)/0 1px no-repeat;transition:color .3s,background-size .35s}
+.hdr nav a:hover{background-size:calc(100% - 20px) 1px}
+.lang a{display:inline-flex;align-items:center;min-height:42px;padding:0 13px}
+.btn.sm{padding:12px 20px;font-size:15px}
+/* buttons step on hover and press on click */
+.btn,.stk .go,.foot .ic{will-change:transform}
+.btn:active,.stk .go:active{transform:translateY(0) scale(.97)}
+.stk .go{min-height:44px;transition:background .3s,color .3s,transform .25s}
+.stk .go:hover{transform:translateY(-2px)}
+/* a screenshot zooms a little inside its frame when the card is pointed at */
+.stk .shot{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.stk:hover .shot{transform:scale(1.025)}
+/* the mail address draws its underline */
+.foot .mail{border-bottom:0;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .4s}
+.foot .mail:hover{background-size:0 1px;background-position:100% 100%}
+.foot .legal{margin-top:56px;font-size:14px;opacity:.7}
+.foot .wrap{padding-bottom:56px}
+/* the name's sheen plays once, then rests */
+.hero h1 .ln>span{animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards,sheen 4.5s ease-in-out 1 forwards;animation-delay:calc(var(--d,0)*110ms + 150ms),.6s}
+/* each section below the pinned sites gets its own screen, so no neighbour heading peeks in */
+@media (min-width:1024px) and (min-height:640px){
+  #encours,#apropos{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+  #encours>.wrap,#apropos>.wrap{width:100%}
+}
+@media (max-width:780px){
+  .hdr-in{display:flex}
+  .hdr .avail{display:none}
+  .hdr .me{font-size:0;gap:0}
+  .hdr .rt{display:flex;gap:10px}
+}
+html{scroll-padding-top:72px}
+.pin.on .stage{padding-top:68px}
+.foot .mail{padding-block:6px}
