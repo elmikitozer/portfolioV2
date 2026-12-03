@@ -1,4 +1,4 @@
-import SplitText from '@/components/react-bits/SplitText'
+import { HeroName } from '@/components/hero-name'
 import { Highlighter } from '@/components/magicui/highlighter'
 import { Button } from '@/components/ui/button'
 import { HeroCroquis } from '@/sections/Croquis'
@@ -17,25 +17,7 @@ export function Hero() {
   return (
     <section className="wrap pt-[clamp(28px,5vw,64px)] pb-[clamp(40px,6vw,88px)]">
       <div className="grid items-center gap-x-10 gap-y-8 md:grid-cols-2">
-        <h1 className="text-hero font-semibold" aria-label="Mikaya Yevou">
-          {['Mikaya', 'Yevou'].map((w, i) => (
-            <span className="block" key={w} aria-hidden="true">
-              <SplitText
-                tag="span"
-                text={w}
-                textAlign="left"
-                splitType="chars"
-                effect="rise"
-                mask
-                trigger="load"
-                delay={45 + i * 10}
-                duration={1.1}
-                accentColor="var(--brick)"
-                className="pb-[0.08em]"
-              />
-            </span>
-          ))}
-        </h1>
+        <HeroName className="text-hero font-semibold" lines={['Mikaya', 'Yevou']} />
         <HeroCroquis sites={picks.length ? picks : LIVE.slice(0, 1)} />
       </div>
 

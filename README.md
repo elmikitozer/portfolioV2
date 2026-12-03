@@ -7,9 +7,9 @@ Site personnel de Mikaya Yevou. Une seule page : le nom et un croquis qui devien
 Vite, React 19, TypeScript et Tailwind CSS v4.
 
 - **Fluid Functionalism** (base) : registre shadcn de composants animés. Installés dans `src/components/ui`, `src/lib`, `src/hooks` : Button, Tabs (bascule FR/EN), Tooltip, Badge, le survol fluide (`useFluidHover`, utilisé par le menu), les ressorts `spring.*` et le reveal de page (`reveal-landing-subtle`). Leur CSS est dans `src/styles/fluid.css`. Ne pas retoucher ces fichiers : les envelopper.
-- **React Bits** (`src/components/react-bits`) : SplitText (le nom du hero), ScrollReveal (le texte d'À propos), Magnet (l'adresse mail du contact).
-- **Magic UI** (`src/components/magicui`) : Highlighter, le trait de crayon sous « sur-mesure ».
-- **GSAP** (ScrollTrigger, SplitText) pour l'empilement des cartes des sites et les textes, **Motion** pour le reste (composants Fluid, bouton flottant).
+- **React Bits** (`src/components/react-bits`) : Circular Carousel (les sites en ligne), ScrollReveal (le texte d'À propos), Magnet (l'adresse mail du contact).
+- **Magic UI** (`src/components/magicui`) : Highlighter (trait de crayon sous « sur-mesure »), Safari, Progressive Blur et Border Beam (le bento « En cours »).
+- **GSAP** (SplitText pour le nom, ScrollTrigger pour le flou du bento et le texte d'À propos'), **Motion** pour le reste (composants Fluid, bouton flottant).
 
 Pour réinstaller un composant Fluid : `npx shadcn@latest add @fluid/<nom>` (le registre est déclaré dans `components.json`).
 

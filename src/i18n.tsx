@@ -50,6 +50,10 @@ const UI = {
   shotAlt: { fr: 'Page d\'accueil du site ', en: 'Home page of the website ' },
   sitesTitle: { fr: 'Sites en ligne', en: 'Live sites' },
   visit: { fr: 'Voir le site', en: 'Visit the site' },
+  ringLabel: { fr: 'Sites en ligne, en cercle. Flèches gauche et droite pour tourner', en: 'Live sites, in a ring. Left and right arrows to turn' },
+  ringOf: { fr: 'sur', en: 'of' },
+  ringPrev: { fr: 'Site précédent', en: 'Previous site' },
+  ringNext: { fr: 'Site suivant', en: 'Next site' },
   wipTitle: { fr: 'En cours', en: 'In progress' },
   aboutTitle: { fr: 'À propos', en: 'About' },
   aboutSay: {

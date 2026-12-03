@@ -1,92 +1,106 @@
-// Live sites: the section pins and the cards come in one after the other, from the left, then the
-// right, and so on, each settling over the one before. GSAP ScrollTrigger drives it from the
-// scroll; the stage itself sticks with plain CSS. Small screens and reduced motion get a plain list.
+// Live sites: the home-page captures turn in a ring (React Bits Circular Carousel), and the card of
+// the site facing you sits under it, in the site's own colours. This is the main section of the page,
+// so the ring gets the room: finished sites count more than the ones in progress.
 
-import { useRef, type CSSProperties } from 'react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useGSAP } from '@gsap/react'
-import { ArrowUpRight } from 'lucide-react'
-import { LIVE } from '@/data'
+import { useRef, useState, type CSSProperties } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import CircularCarousel, { type CircularCarouselHandle } from '@/components/react-bits/CircularCarousel/CircularCarousel'
+import { Button } from '@/components/ui/button'
+import { Tooltip, TooltipGroup } from '@/components/ui/tooltip'
+import { spring } from '@/lib/springs'
+import { LIVE, RING_ORDER, type LiveSite } from '@/data'
 import { useLang } from '@/i18n'
 import { Logo } from '@/logos'
-import { SiteWindow } from '@/sections/Croquis'
 
-gsap.registerPlugin(ScrollTrigger, useGSAP)
-
-/** Scroll distance per card, as a share of the viewport height. */
-const STEP = 0.62
+// Sites in the order Mike chose (PV Studio, LD Productions and Gil Anselmi never side by side), then any site not listed yet.
+const SITES = [
+  ...RING_ORDER.map((n) => LIVE.find((s) => s.name === n)).filter((s): s is LiveSite => !!s),
+  ...LIVE.filter((s) => !RING_ORDER.includes(s.name)),
+]
+// Sharp on large screens, light on phones: both widths come from scripts/capture.mjs.
+const big = typeof window !== 'undefined' && window.innerWidth * (window.devicePixelRatio || 1) > 1400
 
 export function Sites() {
   const { t, tr } = useLang()
-  const pin = useRef<HTMLDivElement>(null)
-
-  useGSAP(() => {
-    const el = pin.current!
-    const stage = el.querySelector<HTMLElement>('[data-stage]')!
-    const cards = gsap.utils.toArray<HTMLElement>('[data-card]', el)
-    const mm = gsap.matchMedia()
-
-    mm.add('(prefers-reduced-motion: no-preference) and (min-height: 560px) and (min-width: 780px)', () => {
-      el.dataset.pinned = ''
-      const size = () => {
-        stage.style.height = `${innerHeight}px`
-        el.style.height = `${innerHeight + (cards.length - 1) * innerHeight * STEP}px`
-      }
-      size()
-      // each card flies in from alternate sides, tilted, and the ones below sink a little
-      cards.forEach((c, i) => { if (i) gsap.set(c, { xPercent: (i % 2 ? -1 : 1) * 130, rotate: (i % 2 ? -1 : 1) * 7 }) })
-      const tl = gsap.timeline({
-        defaults: { ease: 'power3.out', duration: 1 },
-        scrollTrigger: { trigger: el, start: 'top top', end: 'bottom bottom', scrub: 0.4, invalidateOnRefresh: true, onRefreshInit: size },
-      })
-      cards.forEach((c, i) => {
-        if (!i) return
-        tl.to(c, { xPercent: 0, rotate: 0 }, i - 1)
-        cards.slice(0, i).forEach((under, j) => tl.to(under, { y: -(i - j) * 12, scale: 1 - Math.min(3, i - j) * 0.035, ease: 'none' }, i - 1))
-      })
-      return () => {
-        delete el.dataset.pinned
-        stage.style.height = ''
-        el.style.height = ''
-        gsap.set(cards, { clearProps: 'all' })
-      }
-    })
-    return () => mm.revert()
-  }, { scope: pin })
+  const [active, setActive] = useState(0)
+  const ring = useRef<CircularCarouselHandle>(null)
+  const site = SITES[active]
+  const items = SITES.map((s) => ({ src: `/captures/${s.shot}${big ? '' : '-800'}.webp`, alt: t('shotAlt') + s.name, title: s.name }))
 
   return (
-    <section id="sites" className="scroll-mt-16">
-      <div ref={pin} className="group/pin">
-        <div data-stage className="group-data-[pinned]/pin:sticky group-data-[pinned]/pin:top-0 group-data-[pinned]/pin:flex group-data-[pinned]/pin:flex-col group-data-[pinned]/pin:justify-center group-data-[pinned]/pin:overflow-x-clip">
-          <div className="wrap w-full">
-            <h2 className="text-section mb-[clamp(28px,5vh,56px)] font-medium">{t('sitesTitle')}</h2>
-            <div className="grid gap-6 group-data-[pinned]/pin:gap-0">
-              {LIVE.map((s) => (
-                <article
-                  key={s.name}
-                  data-card
-                  style={{ '--t': s.bg, '--f': s.fg } as CSSProperties}
-                  className="grid items-center gap-x-10 gap-y-5 rounded-[28px] bg-(--t) p-[clamp(22px,4vw,52px)] text-(--f) shadow-[0_24px_60px_-30px_rgba(15,23,42,.55)] will-change-transform group-data-[pinned]/pin:[grid-area:1/1] md:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]"
-                >
-                  <div>
-                    <h3 className="min-h-[1em] text-[clamp(28px,4.4vw,60px)] leading-none font-medium tracking-[-0.035em]"><Logo name={s.name} /></h3>
-                    <p className="mt-3 max-w-[30ch] text-[17px] opacity-80">{tr(s.description)}</p>
-                    <a
-                      href={s.url}
-                      target="_blank"
-                      rel="noopener"
-                      className="mt-6 inline-flex h-10 items-center gap-1.5 rounded-full border border-current px-4.5 text-[15px] transition-colors duration-150 hover:bg-(--f) hover:text-(--t)"
-                    >
-                      {t('visit')}<ArrowUpRight size={16} aria-hidden="true" />
-                    </a>
-                  </div>
-                  <SiteWindow site={s} />
-                </article>
-              ))}
-            </div>
-          </div>
+    <section id="sites" className="scroll-mt-16 py-[clamp(40px,6vw,96px)]">
+      <div className="wrap">
+        <h2 className="text-section font-medium">{t('sitesTitle')}</h2>
+      </div>
+
+      {/* on phones a full ring would shrink the front capture to a stamp: it runs off both sides instead */}
+      <div className="overflow-hidden">
+        <div className="mx-auto h-[clamp(300px,72vw,480px)] w-[230%] -ml-[65%] max-w-[1600px] md:ml-auto md:h-[clamp(360px,40vw,560px)] md:w-auto">
+          <CircularCarousel
+            items={items}
+            controlRef={ring}
+            ariaLabel={t('ringLabel')}
+            ofWord={t('ringOf')}
+            preset="cylinder"
+            intro="rise"
+            cardWidth={640}
+            aspectRatio={800 / 520}
+            gap={48}
+            tilt={-4}
+            autoplay="step"
+            interval={4.5}
+            parallax={0.15}
+            depthFade={0.45}
+            fadeColor="#fbfaf7"
+            innerShade={0.5}
+            cornerRadius={14}
+            onChange={setActive}
+          />
         </div>
+      </div>
+
+      <div className="wrap mt-2 grid grid-cols-2 items-center gap-3 md:-mt-4 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-5">
+        <TooltipGroup>
+          <Tooltip content={t('ringPrev')}>
+            <Button variant="tertiary" size="icon" aria-label={t('ringPrev')} onClick={() => ring.current?.prev()} className="row-start-2 w-full md:row-start-1 md:w-9">
+              <ArrowLeft size={16} aria-hidden="true" />
+            </Button>
+          </Tooltip>
+          <article
+            style={{ '--t': site.bg, '--f': site.fg } as CSSProperties}
+            className="col-span-2 flex min-h-[150px] flex-col items-start justify-between gap-x-10 gap-y-4 rounded-[28px] bg-(--t) px-[clamp(22px,3.4vw,44px)] py-[clamp(20px,3vw,36px)] text-(--f) shadow-[0_24px_60px_-30px_rgba(15,23,42,.55)] transition-[background-color,color] duration-500 md:col-span-1 md:flex-row md:items-center"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={site.name}
+                className="flex min-w-0 flex-col items-start gap-x-10 gap-y-3 lg:flex-row lg:items-center"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4, transition: spring.moderate.exit }}
+                transition={spring.slow}
+              >
+                <h3 className="min-h-[1em] min-w-0 text-[clamp(26px,3.2vw,44px)] leading-none font-medium tracking-[-0.035em] [&_.lgw.ld]:text-[clamp(36px,3.4vw,48px)] [&_.logo-img]:max-w-[280px]">
+                  <Logo name={site.name} />
+                </h3>
+                <p className="max-w-[34ch] text-[16px] opacity-80 md:text-[17px]">{tr(site.description)}</p>
+              </motion.div>
+            </AnimatePresence>
+            <a
+              href={site.url}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex h-10 flex-none items-center gap-1.5 rounded-full border border-current px-4.5 text-[15px] whitespace-nowrap transition-colors duration-150 hover:bg-(--f) hover:text-(--t)"
+            >
+              {t('visit')}<ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </article>
+          <Tooltip content={t('ringNext')}>
+            <Button variant="tertiary" size="icon" aria-label={t('ringNext')} onClick={() => ring.current?.next()} className="row-start-2 w-full md:row-start-1 md:w-9">
+              <ArrowRight size={16} aria-hidden="true" />
+            </Button>
+          </Tooltip>
+        </TooltipGroup>
       </div>
     </section>
   )
