@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@import "./fluid.css";
+@import "./croquis.css";
+
+/* shadcn theme tokens, read by the Fluid Functionalism components.
+   Light only: the portfolio has one look. */
+:root {
+  --background: #fbfaf7;
+  --foreground: #1a1814;
+  --card: #ffffff;
+  --card-foreground: #1a1814;
+  --popover: #ffffff;
+  --popover-foreground: #1a1814;
+  --primary: #1a1814;
+  --primary-foreground: #fbfaf7;
+  --secondary: #f1eee8;
+  --secondary-foreground: #1a1814;
+  --muted: #f1eee8;
+  --muted-foreground: #6e675d;
+  --accent: #f1eee8;
+  --accent-foreground: #1a1814;
+  --destructive: #dc2626;
+  --border: #e6e1d8;
+  --input: #e6e1d8;
+  --ring: #1a1814;
+  --radius: 12px;
+
+  /* the portfolio's own: paper and pencil for the sketches, brick for handwritten notes */
+  --paper: #fffdf8;
+  --pencil: #5d5248;
+  --brick: #c0462c;
+  --fluid-accent: #c0462c;
+
+  --font-hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-paper: var(--paper);
+  --color-pencil: var(--pencil);
+  --color-brick: var(--brick);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-hand);
+  --radius-lg: var(--radius);
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { overflow-x: clip; }
+
+  /* the parts of the page the browser draws itself, in the portfolio's own colours */
+  html { scrollbar-color: #cfc8bc transparent; accent-color: var(--brick); }
+  ::selection { background: #f3d3c9; color: var(--foreground); }
+  :focus-visible { outline: 2px solid var(--brick); outline-offset: 3px; }
+  input, textarea { caret-color: var(--brick); }
+  a { text-underline-offset: 0.18em; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, dd, li { text-wrap: pretty; }
+}
+
+/* page width and gutters, used by every section */
+@utility wrap {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+/* the big display sizes of a landing page sit above the app type scale */
+@utility text-hero {
+  font-size: clamp(56px, 11vw, 168px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+@utility text-section {
+  font-size: clamp(32px, 4.6vw, 60px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+@utility text-lede {
+  font-size: clamp(22px, 2.5vw, 32px);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+
+/* the name waits for its letters to be split before showing (see components/hero-name.tsx) */
+@media (prefers-reduced-motion: no-preference) {
+  [data-hero-name] { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

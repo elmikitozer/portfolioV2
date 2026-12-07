@@ -1,17 +1,24 @@
-# Portfolio V4
+# Portfolio V5 (React)
 
 Site personnel de Mikaya Yevou. Une seule page : le nom et un croquis qui devient un site, les sites en ligne, les projets en cours, à propos, contact.
 
 ## Stack
 
-Vite et TypeScript, sans framework. Le CSS est écrit à la main dans `src/style.css`.
+Vite, React 19, TypeScript et Tailwind CSS v4.
+
+- **Fluid Functionalism** (base) : registre shadcn de composants animés. Installés dans `src/components/ui`, `src/lib`, `src/hooks` : Button, Tabs (bascule FR/EN), Tooltip, Badge, le survol fluide (`useFluidHover`, utilisé par le menu), les ressorts `spring.*` et le reveal de page (`reveal-landing-subtle`). Leur CSS est dans `src/styles/fluid.css`. Ne pas retoucher ces fichiers : les envelopper.
+- **React Bits** (`src/components/react-bits`) : Circular Carousel (les sites en ligne), ScrollReveal (le texte d'À propos), Magnet (l'adresse mail du contact).
+- **Magic UI** (`src/components/magicui`) : Highlighter (trait de crayon sous « sur-mesure »), Safari, Progressive Blur et Border Beam (le bento « En cours »).
+- **GSAP** (SplitText pour le nom, ScrollTrigger pour le flou du bento et le texte d'À propos), **Motion** pour le reste (composants Fluid, bouton flottant).
+
+Pour réinstaller un composant Fluid : `npx shadcn@latest add @fluid/<nom>` (le registre est déclaré dans `components.json`).
 
 ## Où modifier quoi
 
-- `src/data.ts` : les projets (sites en ligne, projets en cours), leurs couleurs et les liens de contact.
-- `src/main.ts` : le rendu des sections et les animations (croquis, empilement des cartes, tranches).
-- `src/i18n.ts` : les textes de l'interface en français et en anglais. Les textes des projets sont dans `src/data.ts` (champs `fr` / `en`). La langue se change avec `?lang=en` ou `?lang=fr`, et le choix est retenu.
-- `src/style.css` : toute la mise en forme. Les couleurs du site sont les variables en haut du fichier.
+- `src/data.ts` : les projets (sites en ligne, projets en cours), leurs couleurs, la rotation du hero et les liens de contact.
+- `src/i18n.tsx` : les textes de l'interface en français et en anglais, et la langue (bascule FR/EN dans l'en-tête, `?lang=en` ou `?lang=fr`, choix retenu).
+- `src/sections/` : une section par fichier (Header, Hero, Croquis, Sites, Wip, About, Contact).
+- `src/styles/app.css` : couleurs et tailles du site. `src/styles/croquis.css` : le dessin au crayon de la fenêtre du hero.
 
 ## Captures des sites
 
